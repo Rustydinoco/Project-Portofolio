@@ -17,6 +17,11 @@ class LabController extends Controller
 
     public function shorten(Request $request): JsonResponse
     {
+        if (is_string($request->input('alias'))) {
+            $normalizedAlias = strtolower(trim($request->input('alias')));
+            $request->merge(['alias' => $normalizedAlias === '' ? null : $normalizedAlias]);
+        }
+
         $validated = $request->validate([
             'url' => ['required', 'string', 'max:2048', new SafeExternalUrl],
             'alias' => ['nullable', 'string', 'min:3', 'max:20', 'alpha_dash:ascii', 'unique:short_links,code'],
@@ -24,7 +29,7 @@ class LabController extends Controller
 
         $token = $this->resolveCreatorToken($request);
         $code = ! empty($validated['alias'])
-            ? strtolower($validated['alias'])
+            ? $validated['alias']
             : $this->generateUniqueCode();
 
         $link = ShortLink::create([

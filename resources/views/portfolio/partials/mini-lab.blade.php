@@ -2,8 +2,8 @@
          class="mx-auto max-w-6xl px-4 py-14 sm:px-6 border-t-2 border-[#141418]"
          x-data="urlShortenerLab('{{ route('api.lab.shorten') }}', '{{ route('api.lab.stats') }}')">
     <div>
-        <p class="font-[var(--font-pixel)] text-xs text-[#D97706]">{{ __('portfolio.lab.eyebrow') }}</p>
-        <h2 class="mt-2 font-[var(--font-pixel)] text-xl sm:text-2xl text-[#141418]">{{ __('portfolio.lab.heading') }}</h2>
+        <p class="font-pixel text-xs text-[#D97706]">{{ __('portfolio.lab.eyebrow') }}</p>
+        <h2 class="mt-2 font-pixel text-xl sm:text-2xl text-[#141418]">{{ __('portfolio.lab.heading') }}</h2>
         <p class="mt-2 max-w-3xl text-sm text-[#4A4A55]">{{ __('portfolio.lab.subheading') }}</p>
     </div>
 
@@ -12,7 +12,7 @@
             <div class="pixel-card p-5">
                 <form @submit.prevent="shorten" class="space-y-4">
                     <div>
-                        <label for="lab-url" class="block font-[var(--font-pixel)] text-[11px] text-[#141418]">
+                        <label for="lab-url" class="block font-pixel text-[11px] text-[#141418]">
                             {{ __('portfolio.lab.url_label') }}
                         </label>
                         <input id="lab-url"
@@ -24,7 +24,7 @@
                     </div>
 
                     <div>
-                        <label for="lab-alias" class="block font-[var(--font-pixel)] text-[11px] text-[#141418]">
+                        <label for="lab-alias" class="block font-pixel text-[11px] text-[#141418]">
                             {{ __('portfolio.lab.alias_label') }}
                         </label>
                         <input id="lab-alias"
@@ -35,7 +35,7 @@
                     </div>
 
                     <template x-if="errorMessage">
-                        <div class="border-2 border-[#DC2626] bg-[#FEE2E2] p-3 font-[var(--font-mono)] text-xs text-[#7F1D1D]" x-text="errorMessage"></div>
+                        <div class="border-2 border-[#DC2626] bg-[#FEE2E2] p-3 font-mono text-xs text-[#7F1D1D]" x-text="errorMessage"></div>
                     </template>
 
                     <button type="submit" :disabled="submitting" class="pixel-btn pixel-btn-primary w-full">
@@ -45,8 +45,8 @@
 
                 <template x-if="createdLink">
                     <div class="mt-5 border-2 border-[#141418] bg-[#F5F2E8] p-4">
-                        <p class="font-[var(--font-pixel)] text-[10px] text-[#0D9488]">{{ __('portfolio.lab.created_label') }}</p>
-                        <p class="mt-1 break-all font-[var(--font-mono)] text-sm font-bold text-[#141418]" x-text="createdLink.short_url"></p>
+                        <p class="font-pixel text-[10px] text-[#0D9488]">{{ __('portfolio.lab.created_label') }}</p>
+                        <p class="mt-1 break-all font-mono text-sm font-bold text-[#141418]" x-text="createdLink.short_url"></p>
                         <div class="mt-3 flex flex-wrap gap-2">
                             <a :href="createdLink.short_url" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-amber text-[11px] py-1.5 px-3">
                                 {{ __('portfolio.lab.open_test') }} -&gt;
@@ -69,7 +69,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#141418] pb-3">
                     <div class="flex items-center gap-2">
                         <span class="h-2.5 w-2.5 bg-[#16A34A] pixel-led-live"></span>
-                        <h3 class="font-[var(--font-pixel)] text-xs text-[#141418]">{{ __('portfolio.lab.monitor_title') }}</h3>
+                        <h3 class="font-pixel text-xs text-[#141418]">{{ __('portfolio.lab.monitor_title') }}</h3>
                     </div>
                     <button type="button" @click="fetchStats" class="pixel-btn pixel-btn-ghost text-[10px] py-1 px-2.5">
                         {{ __('portfolio.lab.refresh') }}
@@ -78,22 +78,22 @@
 
                 <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-3">
                     <div class="border-2 border-[#141418] bg-[#F5F2E8] p-3">
-                        <p class="font-[var(--font-mono)] text-[11px] text-[#4A4A55]">{{ __('portfolio.lab.total_clicks') }}</p>
-                        <p class="mt-1 font-[var(--font-pixel)] text-xl text-[#0D9488]" x-text="stats.total_clicks"></p>
+                        <p class="font-mono text-[11px] text-[#4A4A55]">{{ __('portfolio.lab.total_clicks') }}</p>
+                        <p class="mt-1 font-pixel text-xl text-[#0D9488]" x-text="stats.total_clicks"></p>
                     </div>
                     <div class="border-2 border-[#141418] bg-[#F5F2E8] p-3">
-                        <p class="font-[var(--font-mono)] text-[11px] text-[#4A4A55]">{{ __('portfolio.lab.active_links') }}</p>
-                        <p class="mt-1 font-[var(--font-pixel)] text-xl text-[#141418]" x-text="stats.links.length"></p>
+                        <p class="font-mono text-[11px] text-[#4A4A55]">{{ __('portfolio.lab.active_links') }}</p>
+                        <p class="mt-1 font-pixel text-xl text-[#141418]" x-text="stats.links.length"></p>
                     </div>
                     <div class="col-span-2 sm:col-span-1 border-2 border-[#141418] bg-[#F5F2E8] p-3">
-                        <p class="font-[var(--font-mono)] text-[11px] text-[#4A4A55]">POLLING</p>
-                        <p class="mt-1 font-[var(--font-pixel)] text-sm text-[#D97706]">LIVE · 5S</p>
+                        <p class="font-mono text-[11px] text-[#4A4A55]">POLLING</p>
+                        <p class="mt-1 font-pixel text-sm text-[#D97706]">LIVE · 5S</p>
                     </div>
                 </div>
 
                 <div class="mt-5">
                     <div class="overflow-x-auto border-2 border-[#141418]">
-                        <table class="w-full text-left font-[var(--font-mono)] text-xs">
+                        <table class="w-full text-left font-mono text-xs">
                             <thead class="border-b-2 border-[#141418] bg-[#EFECE1]">
                                 <tr>
                                     <th class="px-3 py-2">CODE</th>
@@ -117,11 +117,11 @@
                 </div>
 
                 <div class="mt-5">
-                    <p class="font-[var(--font-pixel)] text-[11px] text-[#141418]">{{ __('portfolio.lab.recent_clicks') }}</p>
+                    <p class="font-pixel text-[11px] text-[#141418]">{{ __('portfolio.lab.recent_clicks') }}</p>
                     <template x-if="stats.recent_clicks.length === 0">
                         <p class="mt-2 text-xs text-[#4A4A55]">{{ __('portfolio.lab.no_clicks') }}</p>
                     </template>
-                    <ul class="mt-2 space-y-1.5 font-[var(--font-mono)] text-xs" x-show="stats.recent_clicks.length > 0">
+                    <ul class="mt-2 space-y-1.5 font-mono text-xs" x-show="stats.recent_clicks.length > 0">
                         <template x-for="(click, idx) in stats.recent_clicks.slice(0, 6)" :key="idx">
                             <li class="flex flex-wrap items-center justify-between gap-2 border border-[#141418]/30 bg-[#F5F2E8] px-3 py-1.5">
                                 <span>

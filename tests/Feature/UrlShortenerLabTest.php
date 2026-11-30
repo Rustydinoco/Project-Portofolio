@@ -19,6 +19,12 @@ class UrlShortenerLabTest extends TestCase
             'http://10.0.0.5/internal',
             'http://localhost:8000/s/abc123',
             rtrim((string) config('app.url'), '/').'/s/abc123',
+            "https://example.com/\r\nSet-Cookie: a=b",
+            'https://example .com',
+            'http://[::ffff:127.0.0.1]/admin',
+            'http://0177.0.0.1/',
+            'http://0x7f.0.0.1/',
+            'http://127.1/',
         ];
 
         foreach ($badUrls as $badUrl) {
@@ -58,5 +64,15 @@ class UrlShortenerLabTest extends TestCase
 
         // Yet /s/lara-docs still redirects publicly for anyone with the link
         $this->get('/s/lara-docs')->assertRedirect('https://laravel.com/docs');
+    }
+
+    public function test_rejects_mixed_case_duplicate_alias_with_422(): void
+    {
+        $this->seed(PortfolioDemoSeeder::class);
+
+        $this->postJson('/api/lab/shorten', [
+            'url' => 'https://laravel.com/docs',
+            'alias' => 'Demo-Laravel',
+        ])->assertStatus(422);
     }
 }

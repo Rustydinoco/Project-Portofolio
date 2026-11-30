@@ -26,24 +26,24 @@
         </a>
 
         <div class="mt-6 pixel-card p-6 sm:p-8">
-            <div class="flex flex-wrap items-center gap-3 font-[var(--font-mono)] text-xs text-[#4A4A55]">
+            <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-[#4A4A55]">
                 <span>{{ $post['date'] }}</span>
                 <span>·</span>
                 <span>{{ $post['reading_minutes'] }} {{ __('portfolio.radar.min_read') }}</span>
             </div>
 
-            <h1 class="mt-3 font-[var(--font-pixel)] text-xl sm:text-2xl leading-snug text-[#141418]">
+            <h1 class="mt-3 font-pixel text-xl sm:text-2xl leading-snug text-[#141418]">
                 {{ $post['title'] }}
             </h1>
 
             <div class="mt-4 flex flex-wrap gap-2">
                 @foreach ($post['tags'] as $tag)
-                    <span class="border border-[#141418] bg-[#F5F2E8] px-2 py-0.5 font-[var(--font-mono)] text-xs">#{{ $tag }}</span>
+                    <span class="border border-[#141418] bg-[#F5F2E8] px-2 py-0.5 font-mono text-xs">#{{ $tag }}</span>
                 @endforeach
             </div>
 
             <div class="mt-6 border-2 border-[#141418] bg-[#F5F2E8] p-4">
-                <p class="font-[var(--font-pixel)] text-[11px] text-[#0D9488]">{{ __('portfolio.radar.takeaway') }}</p>
+                <p class="font-pixel text-[11px] text-[#0D9488]">{{ __('portfolio.radar.takeaway') }}</p>
                 <p class="mt-1.5 text-sm font-medium text-[#141418]">{{ $post['takeaway'] }}</p>
             </div>
 
@@ -52,7 +52,7 @@
             </div>
 
             <div class="mt-8 flex items-center justify-between border-t-2 border-[#141418] pt-5">
-                <span class="font-[var(--font-mono)] text-xs text-[#4A4A55]">Tech Radar // {{ $post['slug'] }}</span>
+                <span class="font-mono text-xs text-[#4A4A55]">Tech Radar // {{ $post['slug'] }}</span>
                 <button type="button"
                         @click="react"
                         :disabled="reacted"

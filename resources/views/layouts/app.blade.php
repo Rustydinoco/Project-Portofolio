@@ -22,12 +22,12 @@
                         <rect x="10" y="10" width="4" height="4"/>
                     </svg>
                 </span>
-                <span class="font-[var(--font-pixel)] text-xs sm:text-sm tracking-tight text-[#141418]">
+                <span class="font-pixel text-xs sm:text-sm tracking-tight text-[#141418]">
                     {{ config('portfolio.profile.name') }}
                 </span>
             </a>
 
-            <nav class="hidden md:flex items-center gap-6 font-[var(--font-pixel)] text-xs">
+            <nav class="hidden md:flex items-center gap-6 font-pixel text-xs">
                 <a href="{{ route('portfolio.index') }}#projects" class="hover:text-[#0D9488] transition-colors">{{ __('portfolio.nav.projects') }}</a>
                 <a href="{{ route('portfolio.index') }}#mini-lab" class="hover:text-[#0D9488] transition-colors">{{ __('portfolio.nav.lab') }}</a>
                 <a href="{{ route('portfolio.index') }}#tech-radar" class="hover:text-[#0D9488] transition-colors">{{ __('portfolio.nav.radar') }}</a>
@@ -38,13 +38,13 @@
                     <button type="button"
                             @click="setReaderMode('hr')"
                             :class="readerMode === 'hr' ? 'bg-[#141418] text-white' : 'text-[#141418] hover:bg-[#EFECE1]'"
-                            class="px-2.5 py-1.5 font-[var(--font-pixel)] text-[10px] sm:text-[11px] cursor-pointer transition-colors">
+                            class="px-2.5 py-1.5 font-pixel text-[10px] sm:text-[11px] cursor-pointer transition-colors">
                         {{ __('portfolio.nav.mode_hr') }}
                     </button>
                     <button type="button"
                             @click="setReaderMode('tech')"
                             :class="readerMode === 'tech' ? 'bg-[#0D9488] text-white' : 'text-[#141418] hover:bg-[#EFECE1]'"
-                            class="border-l-2 border-[#141418] px-2.5 py-1.5 font-[var(--font-pixel)] text-[10px] sm:text-[11px] cursor-pointer transition-colors">
+                            class="border-l-2 border-[#141418] px-2.5 py-1.5 font-pixel text-[10px] sm:text-[11px] cursor-pointer transition-colors">
                         {{ __('portfolio.nav.mode_tech') }}
                     </button>
                 </div>
@@ -53,14 +53,14 @@
                     <form method="POST" action="{{ route('locale.switch', ['locale' => 'id']) }}">
                         @csrf
                         <button type="submit"
-                                class="px-2 py-1.5 font-[var(--font-pixel)] text-[10px] sm:text-[11px] cursor-pointer {{ app()->getLocale() === 'id' ? 'bg-[#D97706] text-[#141418]' : 'text-[#4A4A55] hover:bg-[#EFECE1]' }}">
+                                class="px-2 py-1.5 font-pixel text-[10px] sm:text-[11px] cursor-pointer {{ app()->getLocale() === 'id' ? 'bg-[#D97706] text-[#141418]' : 'text-[#4A4A55] hover:bg-[#EFECE1]' }}">
                             ID
                         </button>
                     </form>
                     <form method="POST" action="{{ route('locale.switch', ['locale' => 'en']) }}">
                         @csrf
                         <button type="submit"
-                                class="border-l-2 border-[#141418] px-2 py-1.5 font-[var(--font-pixel)] text-[10px] sm:text-[11px] cursor-pointer {{ app()->getLocale() === 'en' ? 'bg-[#D97706] text-[#141418]' : 'text-[#4A4A55] hover:bg-[#EFECE1]' }}">
+                                class="border-l-2 border-[#141418] px-2 py-1.5 font-pixel text-[10px] sm:text-[11px] cursor-pointer {{ app()->getLocale() === 'en' ? 'bg-[#D97706] text-[#141418]' : 'text-[#4A4A55] hover:bg-[#EFECE1]' }}">
                             EN
                         </button>
                     </form>
@@ -76,10 +76,10 @@
     <footer class="mt-20 border-t-2 border-[#141418] bg-[#FFFDF7]">
         <div class="mx-auto flex max-w-6xl flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-4 py-8 sm:px-6">
             <div>
-                <p class="font-[var(--font-pixel)] text-xs text-[#141418]">{{ config('portfolio.profile.name') }}</p>
+                <p class="font-pixel text-xs text-[#141418]">{{ config('portfolio.profile.name') }}</p>
                 <p class="mt-1 text-sm text-[#4A4A55]">{{ __('portfolio.footer.built_with') }}</p>
             </div>
-            <div class="flex flex-wrap items-center gap-4 font-[var(--font-mono)] text-xs">
+            <div class="flex flex-wrap items-center gap-4 font-mono text-xs">
                 @if (! empty(config('portfolio.profile.links.github')))
                     <a href="{{ config('portfolio.profile.links.github') }}" target="_blank" rel="noopener noreferrer" class="underline decoration-2 underline-offset-4 hover:text-[#0D9488]">GitHub</a>
                 @endif

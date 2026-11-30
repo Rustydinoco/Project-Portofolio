@@ -3,10 +3,10 @@
         <div class="lg:col-span-8">
             <div class="inline-flex items-center gap-2 border-2 border-[#141418] bg-[#FFFDF7] px-3 py-1 shadow-[3px_3px_0_#141418]">
                 <span class="h-2.5 w-2.5 bg-[#16A34A] pixel-led-live"></span>
-                <span class="font-[var(--font-pixel)] text-[11px] tracking-wide">{{ $profile['tag'] ?? 'INTERNSHIP CANDIDATE' }}</span>
+                <span class="font-pixel text-[11px] tracking-wide">{{ $profile['tag'] ?? 'INTERNSHIP CANDIDATE' }}</span>
             </div>
 
-            <h1 class="mt-6 font-[var(--font-pixel)] text-2xl sm:text-4xl leading-snug text-[#141418]">
+            <h1 class="mt-6 font-pixel text-2xl sm:text-4xl leading-snug text-[#141418]">
                 {{ $profile['headline'][$locale] ?? $profile['headline']['id'] }}
             </h1>
 
@@ -42,7 +42,7 @@
         <div class="lg:col-span-4">
             <div class="pixel-card p-5">
                 <div class="flex items-center justify-between border-b-2 border-[#141418] pb-3">
-                    <span class="font-[var(--font-pixel)] text-[11px]">PLAYER_CARD.SYS</span>
+                    <span class="font-pixel text-[11px]">PLAYER_CARD.SYS</span>
                     <span class="flex gap-1.5" aria-hidden="true">
                         <span class="h-2.5 w-2.5 border border-[#141418] bg-[#D97706]"></span>
                         <span class="h-2.5 w-2.5 border border-[#141418] bg-[#0D9488]"></span>
@@ -61,23 +61,23 @@
                         </svg>
                     </div>
                     <div>
-                        <p class="font-[var(--font-pixel)] text-xs text-[#141418]">{{ $profile['name'] }}</p>
+                        <p class="font-pixel text-xs text-[#141418]">{{ $profile['name'] }}</p>
                         <p class="mt-1 text-xs leading-snug text-[#4A4A55]">{{ $profile['role'][$locale] ?? $profile['role']['id'] }}</p>
                     </div>
                 </div>
 
                 <dl class="mt-5 grid grid-cols-3 gap-2 border-t-2 border-[#141418] pt-4 text-center">
                     <div class="border-2 border-[#141418] bg-[#F5F2E8] p-2">
-                        <dt class="font-[var(--font-mono)] text-[10px] text-[#4A4A55]">LIVE</dt>
-                        <dd class="font-[var(--font-pixel)] text-sm text-[#141418]">3</dd>
+                        <dt class="font-mono text-[10px] text-[#4A4A55]">LIVE</dt>
+                        <dd class="font-pixel text-sm text-[#141418]">3</dd>
                     </div>
                     <div class="border-2 border-[#141418] bg-[#F5F2E8] p-2">
-                        <dt class="font-[var(--font-mono)] text-[10px] text-[#4A4A55]">LAB</dt>
-                        <dd class="font-[var(--font-pixel)] text-sm text-[#0D9488]">ON</dd>
+                        <dt class="font-mono text-[10px] text-[#4A4A55]">LAB</dt>
+                        <dd class="font-pixel text-sm text-[#0D9488]">ON</dd>
                     </div>
                     <div class="border-2 border-[#141418] bg-[#F5F2E8] p-2">
-                        <dt class="font-[var(--font-mono)] text-[10px] text-[#4A4A55]">RADAR</dt>
-                        <dd class="font-[var(--font-pixel)] text-sm text-[#D97706]">{{ count($radarPosts) }}</dd>
+                        <dt class="font-mono text-[10px] text-[#4A4A55]">RADAR</dt>
+                        <dd class="font-pixel text-sm text-[#D97706]">{{ count($radarPosts) }}</dd>
                     </div>
                 </dl>
             </div>

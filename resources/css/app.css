@@ -34,6 +34,10 @@
     }
 }
 
+[x-cloak] {
+    display: none !important;
+}
+
 .pixel-card {
     background-color: var(--color-card);
     border: 2px solid var(--color-ink);

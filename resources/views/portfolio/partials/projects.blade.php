@@ -3,12 +3,12 @@
          x-data="projectStatusBoard('{{ route('api.status') }}')">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-            <p class="font-[var(--font-pixel)] text-xs text-[#0D9488]">{{ __('portfolio.projects.eyebrow') }}</p>
-            <h2 class="mt-2 font-[var(--font-pixel)] text-xl sm:text-2xl text-[#141418]">{{ __('portfolio.projects.heading') }}</h2>
+            <p class="font-pixel text-xs text-[#0D9488]">{{ __('portfolio.projects.eyebrow') }}</p>
+            <h2 class="mt-2 font-pixel text-xl sm:text-2xl text-[#141418]">{{ __('portfolio.projects.heading') }}</h2>
             <p class="mt-2 max-w-2xl text-sm text-[#4A4A55]">{{ __('portfolio.projects.subheading') }}</p>
         </div>
 
-        <div class="inline-flex items-center gap-2 border-2 border-[#141418] bg-[#FFFDF7] px-3 py-1.5 font-[var(--font-mono)] text-xs">
+        <div class="inline-flex items-center gap-2 border-2 border-[#141418] bg-[#FFFDF7] px-3 py-1.5 font-mono text-xs">
             <span class="text-[#4A4A55]">VIEW:</span>
             <span class="font-bold text-[#141418]" x-text="readerMode === 'hr' ? '{{ __('portfolio.projects.hr_label') }}' : '{{ __('portfolio.projects.tech_label') }}'"></span>
         </div>
@@ -50,7 +50,7 @@
                         </span>
                     </div>
 
-                    <h3 class="mt-4 font-[var(--font-pixel)] text-sm sm:text-base leading-snug text-[#141418]">
+                    <h3 class="mt-4 font-pixel text-sm sm:text-base leading-snug text-[#141418]">
                         {{ $project['title'][$locale] ?? $project['title']['id'] }}
                     </h3>
 
@@ -58,7 +58,7 @@
                         {{ $project['hr_summary'][$locale] ?? $project['hr_summary']['id'] }}
                     </p>
 
-                    <p class="mt-3 text-sm leading-relaxed text-[#141418] bg-[#F5F2E8] border-l-4 border-[#0D9488] p-3 font-[var(--font-mono)] text-xs"
+                    <p class="mt-3 text-sm leading-relaxed text-[#141418] bg-[#F5F2E8] border-l-4 border-[#0D9488] p-3 font-mono text-xs"
                        x-show="readerMode === 'tech'"
                        x-cloak>
                         {{ $project['tech_summary'][$locale] ?? $project['tech_summary']['id'] }}
@@ -72,7 +72,7 @@
                 <div class="mt-5 border-t-2 border-[#141418] pt-4">
                     <div class="flex flex-wrap gap-1.5">
                         @foreach ($project['stack'] as $tech)
-                            <span class="border border-[#141418] bg-[#F5F2E8] px-2 py-0.5 font-[var(--font-mono)] text-[11px]">{{ $tech }}</span>
+                            <span class="border border-[#141418] bg-[#F5F2E8] px-2 py-0.5 font-mono text-[11px]">{{ $tech }}</span>
                         @endforeach
                     </div>
 
@@ -89,7 +89,7 @@
                                 </a>
                             </div>
                             <template x-if="metaFor('{{ $projectKey }}').language">
-                                <span class="font-[var(--font-mono)] text-[11px] text-[#4A4A55]"
+                                <span class="font-mono text-[11px] text-[#4A4A55]"
                                       x-text="`${metaFor('{{ $projectKey }}').language} · ★ ${metaFor('{{ $projectKey }}').stars ?? 0}`"></span>
                             </template>
                         @elseif ($liveHref !== '')
@@ -97,7 +97,7 @@
                                 {{ __('portfolio.projects.visit_live') }} -&gt;
                             </a>
                         @else
-                            <span class="font-[var(--font-mono)] text-[11px] text-[#4A4A55]">
+                            <span class="font-mono text-[11px] text-[#4A4A55]">
                                 .env: {{ $projectKey === 'ukm_app' ? 'PORTFOLIO_UKM_URL' : 'PORTFOLIO_STREAMLIT_URL' }}
                             </span>
                         @endif

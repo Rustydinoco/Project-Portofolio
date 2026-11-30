@@ -4,34 +4,32 @@
   "date": "2026-11-18",
   "reading_minutes": 2,
   "tags": ["architecture", "backend", "trade-offs"],
-  "title_id": "Kapan Message Queue (RabbitMQ) Benar-Benar Dibutuhkan vs Over-Engineering?",
-  "title_en": "When Do You Actually Need a Message Queue (RabbitMQ) vs Over-Engineering?",
-  "summary_id": "Pelajaran dari membangun lab URL Shortener: memisahkan trafik redirect dan logging itu bagus, tapi tidak semua aplikasi skala kecil butuh broker terpisah.",
-  "summary_en": "Lessons from building a URL Shortener lab: decoupling redirects from telemetry is great, but not every small-scale app warrants running a dedicated broker.",
-  "takeaway_id": "Pakai message queue saat bottleneck utamanya adalah lonjakan write/latency atau retry antar-service—bukan sekadar agar diagram arsitektur terlihat canggih.",
-  "takeaway_en": "Adopt a message queue when write bursts, tail latency, or cross-service retries are real bottlenecks—not just to make an architecture diagram look impressive."
+  "title_id": "Kapan message queue seperti RabbitMQ benar-benar dipakai dan kapan terasa berlebihan?",
+  "title_en": "When is a message queue like RabbitMQ worth running, and when is it too much?",
+  "summary_id": "Catatan dari lab URL Shortener: memisahkan proses redirect dan pencatatan trafik membantu performa, tapi aplikasi kecil sering kali cukup dengan database biasa.",
+  "summary_en": "Notes from building a URL Shortener lab: separating redirects from click logging helps under load, though small apps rarely need a separate broker.",
+  "takeaway_id": "Gunakan message queue kalau lonjakan write atau kebutuhan retry memang jadi kendala di produksi.",
+  "takeaway_en": "Add a message queue when write bursts or background retries become an actual bottleneck in production."
 }
 ---
 <!-- lang:id -->
-Saat membangun lab **URL Shortener**, alasan utama memakai **RabbitMQ** adalah satu: jalur `GET /s/{code}` harus secepat mungkin, sementara pencatatan analitik trafik (device, referrer, agregasi) boleh tertunda beberapa ratus milidetik tanpa mengganggu pengguna.
+Waktu bikin lab URL Shortener dengan Python dan RabbitMQ, tujuanku sederhana: request `GET /s/{code}` harus langsung mengarahkan pengguna tanpa menunggu query pencatatan trafik selesai. Pencatatan device, referrer, dan hitungan klik dilempar ke antrean supaya diproses worker di belakang layar.
 
-### Kapan RabbitMQ Sangat Masuk Akal
-- **Lonjakan trafik tajam (bursty traffic):** Worker bisa mengonsumsi antrean sesuai kapasitas database tanpa bikin HTTP server ikut tumbang.
-- **Proses berat atau butuh retry:** Seperti webhook, pengiriman email massal, atau sinkronisasi ke layanan eksternal yang kadang gagal.
+### Kapan RabbitMQ masuk akal
+RabbitMQ berguna saat trafik datang mendadak dalam jumlah besar. Worker bisa membaca antrean sesuai kapasitas database sehingga server HTTP tidak ikut melambat. Selain itu, antrean membantu pekerjaan lambat yang butuh retry otomatis, misalnya mengirim webhook atau email.
 
-### Kapan Justru Jadi Over-Engineering
-Untuk skala demo portofolio atau aplikasi internal UKM dengan trafik harian ratusan request, menjalankan broker terpisah menambah beban operasional: monitoring antrean, konfigurasi *dead-letter queue*, hingga biaya server tambahan.
+### Kapan malah jadi over-engineering
+Untuk demo portofolio atau aplikasi internal UKM dengan ratusan kunjungan per hari, menjalankan broker terpisah menambah pekerjaan operasional: memantau antrean, mengatur dead-letter queue, dan merawat satu service tambahan di server.
 
-Itulah sebabnya di halaman portofolio ini aku sengaja membuat **Mini-Lab versi ringan dengan Laravel + PostgreSQL**, sambil tetap mendokumentasikan versi **Python + RabbitMQ** di GitHub. Arsitektur yang baik bukan yang paling kompleks, melainkan yang paling pas dengan skala masalahnya.
+Karena itu, Mini-Lab di halaman ini memakai versi lebih sederhana dengan Laravel dan PostgreSQL, sedangkan versi Python + RabbitMQ tetap kusimpan di GitHub.
 
 <!-- lang:en -->
-When building my **URL Shortener** lab, the primary reason for introducing **RabbitMQ** was simple: `GET /s/{code}` needs minimal latency, whereas traffic analytics (device parsing, referrer logging, aggregation) can safely happen asynchronously a few hundred milliseconds later.
+When I built the URL Shortener lab with Python and RabbitMQ, the goal was keeping `GET /s/{code}` fast. Users get redirected right away while workers pick up device parsing, referrer logging, and click totals from the queue in the background.
 
-### When RabbitMQ Pays Off
-- **Bursty traffic spikes:** Background workers drain queues at a pace the database can handle without taking down the HTTP layer.
-- **Slow or retry-prone side effects:** Webhooks, bulk notifications, or syncing with flaky third-party APIs.
+### When RabbitMQ makes sense
+A message broker pays off during sudden traffic spikes, since workers drain the queue at a steady pace without overloading the database. It also fits slow tasks that need automatic retries, such as sending webhooks or bulk notifications.
 
-### When It Becomes Over-Engineering
-For a portfolio demo or a student-org app serving a few hundred requests a day, running a separate broker adds real operational tax: queue monitoring, dead-letter handling, and extra infrastructure cost.
+### When it adds unnecessary work
+For a portfolio demo or a student org app handling a few hundred visits a day, running a separate broker adds maintenance overhead. You have to monitor queues, configure dead-letter handling, and keep another service alive on the server.
 
-That is why this portfolio intentionally runs a **simplified Laravel + PostgreSQL Mini-Lab**, while keeping the full **Python + RabbitMQ** architecture documented on GitHub. Good engineering is choosing the simplest architecture that solves the actual bottleneck.
+That is why the Mini-Lab on this page uses Laravel and PostgreSQL directly, while the full Python and RabbitMQ version lives in the GitHub repository.

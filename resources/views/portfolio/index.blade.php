@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', ($profile['name'] ?? 'Portfolio') . ' — Internship Portfolio')
+@section('title', ($profile['name'] ?? 'Portfolio') . ' | Internship Portfolio')
 
 @section('content')
     @include('portfolio.partials.hero')

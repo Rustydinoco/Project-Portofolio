@@ -4,36 +4,28 @@
   "date": "2026-11-22",
   "reading_minutes": 2,
   "tags": ["machine-learning", "analytics", "finance"],
-  "title_id": "Peluang & Batasan Retrieval-Augmented Forecasting untuk Prediksi Saham",
-  "title_en": "Opportunities & Limits of Retrieval-Augmented Forecasting in Stock Prediction",
-  "summary_id": "Menggabungkan XGBoost dengan retrieval pola historis membantu konteks model, tetapi pasar tetap punya risiko regime shift yang tidak boleh diabaikan.",
-  "summary_en": "Pairing XGBoost with historical pattern retrieval enriches model context, yet financial markets still suffer from regime shifts that no model should hide.",
-  "takeaway_id": "Model ML finansial seharusnya diposisikan sebagai alat bantu analisa skenario dan probabilitas—bukan mesin peramal pasti.",
-  "takeaway_en": "Financial ML models should be framed as structured scenario and probability tools—never as guaranteed prediction machines."
+  "title_id": "Peluang dan batasan Retrieval-Augmented Forecasting untuk prediksi saham",
+  "title_en": "Where Retrieval-Augmented Forecasting with XGBoost helps and where it breaks",
+  "summary_id": "Menggabungkan XGBoost dengan pencarian pola historis memberi konteks tambahan pada model, tapi kondisi pasar tetap bisa berubah tiba-tiba.",
+  "summary_en": "Combining XGBoost with historical pattern retrieval adds useful context to predictions, though market conditions still shift unexpectedly.",
+  "takeaway_id": "Model prediksi saham sebaiknya dipakai sebagai pembanding skenario dan bahan analisa, dengan filter waktu yang ketat saat backtesting.",
+  "takeaway_en": "Stock forecasting models work best as scenario analysis tools, provided backtesting strictly avoids future data leakage."
 }
 ---
 <!-- lang:id -->
-Dalam eksperimen **Stock Predictor** berbasis **XGBoost + Retrieval-Augmented Forecasting (RAF)** yang aku deploy di Streamlit, ide utamanya cukup intuitif: alih-alih hanya melihat indikator beberapa hari terakhir, kita mencari *window* historis yang polanya paling mirip lalu memasukkannya sebagai konteks tambahan bagi XGBoost.
+Di project Stock Predictor yang ku-deploy ke Streamlit, aku mencoba menggabungkan XGBoost dengan Retrieval-Augmented Forecasting (RAF). Alih-alih cuma mengandalkan indikator beberapa hari terakhir, sistem mencari potongan periode historis yang polanya mirip lalu memasukkannya sebagai fitur tambahan sebelum model memprediksi.
 
-### Keunggulan Pendekatan Ini
-- **Konteks yang lebih kaya:** Model tidak "buta" terhadap pola volatilitas serupa yang pernah terjadi di masa lalu.
-- **Lebih mudah dijelaskan (explainable):** Dibanding *black-box deep learning*, kita bisa menunjukkan periode historis mana yang ditarik sebagai referensi.
+### Yang membantu dari pendekatan ini
+Model punya pembanding dari kondisi volatilitas serupa yang pernah terjadi sebelumnya. Dibanding model deep learning yang sulit dibaca alasannya, kita bisa menelusuri periode historis mana yang ikut memengaruhi hasil prediksi.
 
-### Batasan Kritis yang Harus Diwaspadai
-1. **Regime shift:** Pola masa lalu tidak selalu berlaku saat kondisi makro berubah drastis (suku bunga, krisis, atau regulasi baru).
-2. **Data leakage pada backtesting:** Proses retrieval harus ketat hanya mengambil data *sebelum* tanggal prediksi agar skor evaluasi tidak menipu.
-
-Analisa yang jujur soal keterbatasan model sama pentingnya dengan akurasi metriknya.
+### Batasan yang perlu dijaga
+Pola masa lalu bisa langsung meleset ketika kondisi makro berubah mendadak, misalnya karena perubahan suku bunga, krisis, atau regulasi baru. Di luar itu, proses retrieval saat backtesting wajib hanya mengambil data sebelum tanggal prediksi agar skor evaluasinya tidak terlihat bagus karena bocoran data masa depan.
 
 <!-- lang:en -->
-In my **Stock Predictor** project using **XGBoost + Retrieval-Augmented Forecasting (RAF)** deployed on Streamlit, the core intuition is straightforward: instead of relying solely on recent rolling indicators, we retrieve the most analogous historical market windows and feed them as context into XGBoost.
+In the Stock Predictor app deployed on Streamlit, I paired XGBoost with Retrieval-Augmented Forecasting (RAF). Instead of looking only at recent rolling indicators, the pipeline searches for similar historical price windows and feeds them into XGBoost as extra context before making a prediction.
 
-### Why This Approach Helps
-- **Richer historical context:** The model gains signal from how similar volatility regimes played out previously.
-- **Better explainability:** Compared to opaque deep-learning pipelines, you can inspect exactly which historical windows were retrieved.
+### What this setup helps with
+The model gets reference points from earlier periods with matching volatility. Compared to opaque neural networks, you can actually inspect which past dates were retrieved for a given forecast.
 
-### Critical Guardrails
-1. **Regime shifts:** Historical analogs break down when macroeconomic fundamentals change abruptly.
-2. **Backtesting leakage:** Retrieval must strictly filter out any window occurring on or after the forecast date, otherwise validation metrics look artificially strong.
-
-Being transparent about where a model breaks is just as important as celebrating its accuracy.
+### Limits to watch out for
+Past market patterns break down when macro conditions shift suddenly, such as rate changes, crises, or policy announcements. During backtesting, the retrieval step also has to filter strictly for dates before the forecast point, otherwise validation metrics look inflated due to data leakage.

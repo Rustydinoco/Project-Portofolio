@@ -10,7 +10,8 @@ RUN npm run build
 FROM php:8.4-cli-alpine
 
 RUN apk add --no-cache ca-certificates libpq-dev git unzip \
-    && docker-php-ext-install -j$(nproc) pdo_pgsql
+    && docker-php-ext-install -j$(nproc) pdo_pgsql \
+    && adduser -D -u 1000 appuser
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
@@ -23,9 +24,12 @@ COPY . .
 COPY --from=assets /app/public/build ./public/build
 
 RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
-    && chmod -R 775 storage bootstrap/cache \
-    && composer dump-autoload --optimize
+    && composer dump-autoload --optimize \
+    && chown -R 1000:1000 /var/www/html \
+    && chmod -R 775 storage bootstrap/cache
 
-EXPOSE 10000
+USER 1000
 
-CMD ["sh", "-c", "php artisan migrate --force && php artisan db:seed --class=PortfolioDemoSeeder --force && php artisan config:cache && php artisan route:cache && php artisan view:cache && php artisan serve --host=0.0.0.0 --port=${PORT:-10000}"]
+EXPOSE 7860
+
+CMD ["sh", "-c", "php artisan migrate --force && php artisan db:seed --class=PortfolioDemoSeeder --force && php artisan config:cache && php artisan route:cache && php artisan view:cache && php artisan serve --host=0.0.0.0 --port=${PORT:-7860}"]

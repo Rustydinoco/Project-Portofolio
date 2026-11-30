@@ -3,8 +3,10 @@
 namespace App\Services;
 
 use App\Models\RadarReaction;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
+use Throwable;
 
 class TechRadarRepository
 {
@@ -24,7 +26,11 @@ class TechRadarRepository
             return [];
         }
 
-        $reactionCounts = RadarReaction::query()->pluck('insightful_count', 'slug');
+        try {
+            $reactionCounts = RadarReaction::query()->pluck('insightful_count', 'slug');
+        } catch (Throwable) {
+            $reactionCounts = new Collection;
+        }
         $posts = [];
 
         foreach (File::files($dir) as $file) {

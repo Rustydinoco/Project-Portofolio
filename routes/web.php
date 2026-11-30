@@ -2,12 +2,13 @@
 
 use App\Http\Controllers\Api\StatusController;
 use App\Http\Controllers\LabController;
+use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\RadarController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [PortfolioController::class, 'index'])->name('portfolio.index');
+Route::post('/locale/{locale}', [PortfolioController::class, 'switchLocale'])->name('locale.switch');
+Route::get('/cv/download', [PortfolioController::class, 'downloadCv'])->name('cv.download');
 
 Route::get('/api/status', StatusController::class)->name('api.status');
 

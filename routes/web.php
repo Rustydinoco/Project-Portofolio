@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\StatusController;
 use App\Http\Controllers\LabController;
+use App\Http\Controllers\RadarController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -15,3 +16,8 @@ Route::post('/api/lab/shorten', [LabController::class, 'shorten'])
     ->name('api.lab.shorten');
 Route::get('/api/lab/stats', [LabController::class, 'stats'])->name('api.lab.stats');
 Route::get('/s/{code}', [LabController::class, 'redirect'])->name('lab.redirect');
+
+Route::get('/radar/{slug}', [RadarController::class, 'show'])->name('radar.show');
+Route::post('/api/radar/{slug}/react', [RadarController::class, 'react'])
+    ->middleware('throttle:20,1')
+    ->name('api.radar.react');

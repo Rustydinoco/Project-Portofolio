@@ -72,4 +72,24 @@ class PortfolioPageTest extends TestCase
             ->assertSee('pixelPet()')
             ->assertSee('pixel-pet-stage');
     }
+
+    public function test_hero_player_card_renders_profile_dossier_modal_with_education_work_and_organization(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('PLAYER_PROFILE.SYS')
+            ->assertSee('Detail Profil')
+            ->assertSee('UPN "Veteran" Jawa Timur')
+            ->assertSee('Pengalaman Kerja')
+            ->assertSee('Organisasi')
+            ->assertSee('x-teleport="body"', false);
+
+        $this->post('/locale/en')->assertRedirect();
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Profile Details')
+            ->assertSee('Education')
+            ->assertSee('Organizations');
+    }
 }

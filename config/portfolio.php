@@ -24,6 +24,105 @@ return [
         'cv_path' => public_path('cv/cv.pdf'),
         'photo_path' => env('PORTFOLIO_PHOTO_PATH', 'images/profile.jpg'),
         'pixel_photo_path' => env('PORTFOLIO_PIXEL_PHOTO_PATH', 'images/profile-pixel.jpg'),
+        'education' => [
+            'university' => 'UPN "Veteran" Jawa Timur',
+            'faculty' => [
+                'id' => 'Fakultas Ilmu Komputer (isi sesuai fakultasmu)',
+                'en' => 'Faculty of Computer Science (update with your faculty)',
+            ],
+            'major' => [
+                'id' => 'Program Studi Informatika / Sistem Informasi (isi sesuai prodimu)',
+                'en' => 'Informatics / Information Systems (update with your major)',
+            ],
+            'period' => [
+                'id' => '2023 sampai Sekarang (Semester 6+)',
+                'en' => '2023 to Present (Semester 6+)',
+            ],
+            'notes' => [
+                'id' => [
+                    'Aktif membangun project web, deployment server di Azure, dan eksperimen machine learning.',
+                    'Terbiasa bekerja dengan tim dalam pengelolaan aplikasi organisasi kampus.',
+                ],
+                'en' => [
+                    'Actively building web apps, server deployments on Azure, and applied machine learning projects.',
+                    'Experienced collaborating with student teams to run campus organization software.',
+                ],
+            ],
+        ],
+        'work_experience' => [
+            [
+                'role' => [
+                    'id' => 'Posisi / Freelance / Asisten Lab (isi jika ada)',
+                    'en' => 'Role / Freelance / Lab Assistant (update with yours)',
+                ],
+                'company' => [
+                    'id' => 'Nama Perusahaan atau Instansi',
+                    'en' => 'Company or Institution Name',
+                ],
+                'period' => [
+                    'id' => 'Bulan Tahun sampai Bulan Tahun',
+                    'en' => 'Month Year to Month Year',
+                ],
+                'highlights' => [
+                    'id' => [
+                        'Jelaskan tanggung jawab utama dan hasil nyata yang kamu kerjakan di sini.',
+                        'Tambahkan detail teknis atau kolaborasi tim singkat jika relevan.',
+                    ],
+                    'en' => [
+                        'Describe your main responsibility and concrete outcome here.',
+                        'Add brief technical or team collaboration details if relevant.',
+                    ],
+                ],
+            ],
+        ],
+        'organization_experience' => [
+            [
+                'role' => [
+                    'id' => 'Tim Web & Infrastruktur (Pengurus UKM)',
+                    'en' => 'Web & Infrastructure Team (Student Org Officer)',
+                ],
+                'organization' => [
+                    'id' => 'UKM Kampus (isi nama UKM kamu)',
+                    'en' => 'Campus Student Organization (update with org name)',
+                ],
+                'period' => [
+                    'id' => '2024 sampai 2025',
+                    'en' => '2024 to 2025',
+                ],
+                'highlights' => [
+                    'id' => [
+                        'Menjalankan kembali aplikasi landing page dan back office open-source buatan alumni di Azure.',
+                        'Mengatur Nginx reverse proxy, akses SSH, dan sertifikat SSL agar operasional pengurus berjalan online.',
+                    ],
+                    'en' => [
+                        'Brought an alumni-built open-source landing page and back office back online on Azure.',
+                        'Configured Nginx reverse proxy, SSH access, and SSL certificates for daily officer operations.',
+                    ],
+                ],
+            ],
+            [
+                'role' => [
+                    'id' => 'Jabatan Organisasi / Kepanitiaan Lainnya (opsional)',
+                    'en' => 'Additional Organization or Committee Role (optional)',
+                ],
+                'organization' => [
+                    'id' => 'Nama Himpunan / Komunitas / Kepanitiaan',
+                    'en' => 'Student Association / Community / Committee Name',
+                ],
+                'period' => [
+                    'id' => 'Tahun sampai Tahun',
+                    'en' => 'Year to Year',
+                ],
+                'highlights' => [
+                    'id' => [
+                        'Tulis peran komunikasi, koordinasi tim, atau kontribusi teknis yang kamu pegang.',
+                    ],
+                    'en' => [
+                        'Write down your communication, team coordination, or technical contributions.',
+                    ],
+                ],
+            ],
+        ],
     ],
 
     'projects' => [

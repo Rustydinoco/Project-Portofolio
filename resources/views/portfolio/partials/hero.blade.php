@@ -39,7 +39,9 @@
             </div>
         </div>
 
-        <div class="hero-enter hero-enter-3 lg:col-span-5">
+        <div class="hero-enter hero-enter-3 lg:col-span-5"
+             x-data="{ profileModalOpen: false, activeTab: 'education' }"
+             @keydown.escape.window="profileModalOpen = false">
             <div class="relative mx-auto max-w-sm lg:ml-auto lg:mr-0">
                 {{-- Crisp static 8-bit corner accent --}}
                 <svg viewBox="0 0 12 12" class="pointer-events-none absolute -top-3 -right-3 z-10 h-5 w-5" aria-hidden="true">
@@ -122,17 +124,33 @@
                         </div>
 
                         <div class="mt-4">
-                            <p class="font-pixel text-xs text-[#141418]">
-                                {{ $profile['name'] }}<span class="pixel-cursor ml-0.5 text-[#0D9488]" aria-hidden="true">_</span>
-                            </p>
-                            <p class="mt-1 text-xs leading-snug text-[#4A4A55]">
-                                {{ $profile['role'][$locale] ?? $profile['role']['id'] }}
-                            </p>
+                            <div @click="profileModalOpen = true"
+                                 class="cursor-pointer rounded-none group">
+                                <p class="font-pixel text-xs text-[#141418] group-hover:text-[#0D9488] transition-colors">
+                                    {{ $profile['name'] }}<span class="pixel-cursor ml-0.5 text-[#0D9488]" aria-hidden="true">_</span>
+                                </p>
+                                <p class="mt-1 text-xs leading-snug text-[#4A4A55]">
+                                    {{ $profile['role'][$locale] ?? $profile['role']['id'] }}
+                                </p>
+                                @if (! empty($profile['education']['university']))
+                                    <p class="mt-1.5 font-mono text-[11px] font-semibold text-[#141418]">
+                                        {{ $profile['education']['university'] }}
+                                    </p>
+                                @endif
+                            </div>
+
                             @if ($photoUrl)
                                 <p class="mt-2 font-mono text-[10px] text-[#4A4A55]">
                                     &gt; {{ __('portfolio.hero.photo_hint') }}
                                 </p>
                             @endif
+
+                            <button type="button"
+                                    @click="profileModalOpen = true"
+                                    class="pixel-btn pixel-btn-ghost mt-3 w-full text-[11px] py-2">
+                                <span>{{ __('portfolio.hero.view_profile') }}</span>
+                                <span aria-hidden="true">-&gt;</span>
+                            </button>
                         </div>
                     </div>
 
@@ -152,6 +170,172 @@
                     </dl>
                 </div>
             </div>
+
+            <template x-teleport="body">
+                <div x-show="profileModalOpen"
+                     x-transition.opacity.duration.200ms
+                     x-cloak
+                     @click.self="profileModalOpen = false"
+                     role="dialog"
+                     aria-modal="true"
+                     aria-labelledby="profile-modal-title"
+                     class="fixed inset-0 z-50 flex items-center justify-center bg-[#141418]/60 p-4">
+                    <div class="pixel-card w-full max-w-2xl bg-[#FFFDF7]">
+                        <div class="flex items-center justify-between gap-3 border-b-2 border-[#141418] bg-[#F5F2E8] px-5 py-3">
+                            <div class="flex items-center gap-2">
+                                <span class="h-2.5 w-2.5 bg-[#0D9488]"></span>
+                                <h2 id="profile-modal-title" class="font-pixel text-xs sm:text-sm text-[#141418]">
+                                    {{ __('portfolio.hero.profile_modal_title') }}
+                                </h2>
+                            </div>
+                            <button type="button"
+                                    @click="profileModalOpen = false"
+                                    aria-label="{{ __('portfolio.hero.close') }}"
+                                    class="border-2 border-[#141418] bg-[#FFFDF7] px-2.5 py-0.5 font-pixel text-xs text-[#141418] shadow-[2px_2px_0_#141418] hover:bg-[#FEE2E2] cursor-pointer">
+                                X
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap border-b-2 border-[#141418] bg-[#FAF8F2]">
+                            <button type="button"
+                                    @click="activeTab = 'education'"
+                                    :class="activeTab === 'education' ? 'bg-[#0D9488] text-white' : 'text-[#141418] hover:bg-[#EFECE1]'"
+                                    class="border-r-2 border-[#141418] px-4 py-2.5 font-pixel text-[11px] cursor-pointer transition-colors">
+                                {{ __('portfolio.hero.tab_education') }}
+                            </button>
+                            <button type="button"
+                                    @click="activeTab = 'work'"
+                                    :class="activeTab === 'work' ? 'bg-[#0D9488] text-white' : 'text-[#141418] hover:bg-[#EFECE1]'"
+                                    class="border-r-2 border-[#141418] px-4 py-2.5 font-pixel text-[11px] cursor-pointer transition-colors">
+                                {{ __('portfolio.hero.tab_work') }}
+                            </button>
+                            <button type="button"
+                                    @click="activeTab = 'org'"
+                                    :class="activeTab === 'org' ? 'bg-[#0D9488] text-white' : 'text-[#141418] hover:bg-[#EFECE1]'"
+                                    class="border-r-2 border-[#141418] px-4 py-2.5 font-pixel text-[11px] cursor-pointer transition-colors">
+                                {{ __('portfolio.hero.tab_org') }}
+                            </button>
+                        </div>
+
+                        <div class="max-h-[70vh] overflow-y-auto p-5 sm:p-6">
+                            @php
+                                $education = $profile['education'] ?? [];
+                                $workItems = $profile['work_experience'] ?? [];
+                                $orgItems = $profile['organization_experience'] ?? [];
+                            @endphp
+
+                            {{-- Tab 1: Education --}}
+                            <div x-show="activeTab === 'education'" class="space-y-4">
+                                <div class="border-2 border-[#141418] bg-[#F5F2E8] p-4">
+                                    <dl class="grid gap-3 sm:grid-cols-2">
+                                        <div>
+                                            <dt class="font-mono text-[11px] text-[#4A4A55]">{{ __('portfolio.hero.label_university') }}</dt>
+                                            <dd class="mt-0.5 font-pixel text-xs sm:text-sm text-[#141418]">
+                                                {{ $education['university'] ?? '-' }}
+                                            </dd>
+                                        </div>
+                                        <div>
+                                            <dt class="font-mono text-[11px] text-[#4A4A55]">{{ __('portfolio.hero.label_period') }}</dt>
+                                            <dd class="mt-0.5 font-mono text-xs font-semibold text-[#0D9488]">
+                                                {{ $education['period'][$locale] ?? ($education['period']['id'] ?? '-') }}
+                                            </dd>
+                                        </div>
+                                        <div>
+                                            <dt class="font-mono text-[11px] text-[#4A4A55]">{{ __('portfolio.hero.label_faculty') }}</dt>
+                                            <dd class="mt-0.5 text-sm font-medium text-[#141418]">
+                                                {{ $education['faculty'][$locale] ?? ($education['faculty']['id'] ?? '-') }}
+                                            </dd>
+                                        </div>
+                                        <div>
+                                            <dt class="font-mono text-[11px] text-[#4A4A55]">{{ __('portfolio.hero.label_major') }}</dt>
+                                            <dd class="mt-0.5 text-sm font-medium text-[#141418]">
+                                                {{ $education['major'][$locale] ?? ($education['major']['id'] ?? '-') }}
+                                            </dd>
+                                        </div>
+                                    </dl>
+                                </div>
+
+                                @if (! empty($education['notes'][$locale] ?? $education['notes']['id'] ?? []))
+                                    <ul class="space-y-2 text-sm text-[#4A4A55]">
+                                        @foreach ($education['notes'][$locale] ?? $education['notes']['id'] as $note)
+                                            <li class="flex items-start gap-2">
+                                                <span class="font-mono font-bold text-[#0D9488]">&gt;</span>
+                                                <span>{{ $note }}</span>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                @endif
+                            </div>
+
+                            {{-- Tab 2: Work Experience --}}
+                            <div x-show="activeTab === 'work'" x-cloak class="space-y-4">
+                                @forelse ($workItems as $item)
+                                    <div class="border-2 border-[#141418] bg-[#F5F2E8] p-4">
+                                        <div class="flex flex-wrap items-start justify-between gap-2">
+                                            <div>
+                                                <h3 class="font-pixel text-xs sm:text-sm text-[#141418]">
+                                                    {{ $item['role'][$locale] ?? ($item['role']['id'] ?? '') }}
+                                                </h3>
+                                                <p class="mt-1 text-sm font-semibold text-[#0D9488]">
+                                                    {{ $item['company'][$locale] ?? ($item['company']['id'] ?? '') }}
+                                                </p>
+                                            </div>
+                                            <span class="border border-[#141418] bg-[#FFFDF7] px-2 py-0.5 font-mono text-[11px] text-[#4A4A55]">
+                                                {{ $item['period'][$locale] ?? ($item['period']['id'] ?? '') }}
+                                            </span>
+                                        </div>
+                                        @if (! empty($item['highlights'][$locale] ?? $item['highlights']['id'] ?? []))
+                                            <ul class="mt-3 space-y-1.5 text-sm text-[#4A4A55]">
+                                                @foreach ($item['highlights'][$locale] ?? $item['highlights']['id'] as $point)
+                                                    <li class="flex items-start gap-2">
+                                                        <span class="font-mono font-bold text-[#D97706]">&gt;</span>
+                                                        <span>{{ $point }}</span>
+                                                    </li>
+                                                @endforeach
+                                            </ul>
+                                        @endif
+                                    </div>
+                                @empty
+                                    <p class="text-sm text-[#4A4A55]">{{ __('portfolio.hero.empty_experience') }}</p>
+                                @endforelse
+                            </div>
+
+                            {{-- Tab 3: Organization Experience --}}
+                            <div x-show="activeTab === 'org'" x-cloak class="space-y-4">
+                                @forelse ($orgItems as $item)
+                                    <div class="border-2 border-[#141418] bg-[#F5F2E8] p-4">
+                                        <div class="flex flex-wrap items-start justify-between gap-2">
+                                            <div>
+                                                <h3 class="font-pixel text-xs sm:text-sm text-[#141418]">
+                                                    {{ $item['role'][$locale] ?? ($item['role']['id'] ?? '') }}
+                                                </h3>
+                                                <p class="mt-1 text-sm font-semibold text-[#0D9488]">
+                                                    {{ $item['organization'][$locale] ?? ($item['organization']['id'] ?? '') }}
+                                                </p>
+                                            </div>
+                                            <span class="border border-[#141418] bg-[#FFFDF7] px-2 py-0.5 font-mono text-[11px] text-[#4A4A55]">
+                                                {{ $item['period'][$locale] ?? ($item['period']['id'] ?? '') }}
+                                            </span>
+                                        </div>
+                                        @if (! empty($item['highlights'][$locale] ?? $item['highlights']['id'] ?? []))
+                                            <ul class="mt-3 space-y-1.5 text-sm text-[#4A4A55]">
+                                                @foreach ($item['highlights'][$locale] ?? $item['highlights']['id'] as $point)
+                                                    <li class="flex items-start gap-2">
+                                                        <span class="font-mono font-bold text-[#D97706]">&gt;</span>
+                                                        <span>{{ $point }}</span>
+                                                    </li>
+                                                @endforeach
+                                            </ul>
+                                        @endif
+                                    </div>
+                                @empty
+                                    <p class="text-sm text-[#4A4A55]">{{ __('portfolio.hero.empty_experience') }}</p>
+                                @endforelse
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
         </div>
     </div>
 </section>

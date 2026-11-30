@@ -41,7 +41,8 @@ class PortfolioPageTest extends TestCase
             ->assertOk()
             ->assertSee('pixelPortrait')
             ->assertSee('images/profile.jpg')
-            ->assertSee('images/profile-pixel.jpg');
+            ->assertSee('images/profile-pixel.jpg')
+            ->assertSee('duration-500');
 
         config()->set('portfolio.profile.pixel_photo_path', 'images/missing-pixel.jpg');
 
@@ -57,5 +58,18 @@ class PortfolioPageTest extends TestCase
             ->assertOk()
             ->assertSee('pixel-avatar-fallback')
             ->assertDontSee('images/missing-portrait.jpg');
+    }
+
+    public function test_pixel_pet_roams_across_homepage_and_radar_article_pages(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('pixelPet()')
+            ->assertSee('pixel-pet-stage');
+
+        $this->get('/radar/rabbitmq-vs-overengineering')
+            ->assertOk()
+            ->assertSee('pixelPet()')
+            ->assertSee('pixel-pet-stage');
     }
 }

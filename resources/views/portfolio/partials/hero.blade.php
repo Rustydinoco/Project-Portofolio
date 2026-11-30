@@ -93,23 +93,23 @@
                             @if ($photoUrl)
                                 <img src="{{ $photoUrl }}"
                                      alt="{{ $profile['name'] }}"
-                                     class="h-full w-full object-cover object-top cursor-pointer select-none">
+                                     :class="isPixelMode ? 'opacity-0 scale-[1.03]' : 'opacity-100 scale-100'"
+                                     class="h-full w-full object-cover object-top cursor-pointer select-none transition-all duration-500 ease-out">
 
                                 @if ($pixelPhotoUrl)
                                     <img src="{{ $pixelPhotoUrl }}"
                                          alt="{{ $profile['name'] }} (Pixel Character)"
-                                         x-show="isPixelMode"
-                                         x-cloak
-                                         class="pixel-canvas pixel-char-idle absolute inset-0 h-full w-full object-cover object-top cursor-pointer select-none bg-[#FAF8F2]">
+                                         :class="isPixelMode ? 'opacity-100 scale-100 pixel-char-idle' : 'opacity-0 scale-95 pointer-events-none'"
+                                         class="pixel-canvas absolute inset-0 h-full w-full object-cover object-top cursor-pointer select-none bg-[#FAF8F2] transition-all duration-500 ease-out">
                                 @else
                                     <canvas x-ref="canvas"
-                                            x-show="isPixelMode && ready"
-                                            x-cloak
+                                            :class="isPixelMode && ready ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'"
                                             aria-hidden="true"
-                                            class="pixel-canvas absolute inset-0 h-full w-full cursor-pointer"></canvas>
+                                            class="pixel-canvas absolute inset-0 h-full w-full cursor-pointer transition-all duration-500 ease-out"></canvas>
                                 @endif
 
                                 <span x-show="isPixelMode"
+                                      x-transition.opacity.duration.300ms
                                       x-cloak
                                       class="absolute bottom-2 right-2 border-2 border-[#141418] bg-[#D97706] px-2 py-0.5 font-pixel text-[10px] text-[#141418] shadow-[2px_2px_0_#141418]">
                                     8-BIT

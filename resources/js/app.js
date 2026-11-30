@@ -240,5 +240,94 @@ window.pixelPortrait = function pixelPortrait(src, pixelSrc = null) {
     };
 };
 
+window.pixelPet = function pixelPet() {
+    return {
+        x: 24,
+        dir: 1,
+        state: 'walk',
+        frame: 0,
+        showHeart: false,
+        reducedMotion: false,
+        moveTimer: null,
+        frameTimer: null,
+        behaviorTimer: null,
+        heartTimer: null,
+        onResize: null,
+        init() {
+            this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (this.reducedMotion) {
+                this.state = 'sit';
+                this.x = Math.max(24, window.innerWidth - 84);
+                return;
+            }
+
+            this.onResize = () => {
+                const maxX = Math.max(16, window.innerWidth - 64);
+                if (this.x > maxX) this.x = maxX;
+            };
+            window.addEventListener('resize', this.onResize);
+
+            this.moveTimer = setInterval(() => {
+                if (this.state !== 'walk') return;
+                const maxX = Math.max(16, window.innerWidth - 64);
+                this.x += this.dir * 2.2;
+                if (this.x >= maxX) {
+                    this.x = maxX;
+                    this.dir = -1;
+                } else if (this.x <= 16) {
+                    this.x = 16;
+                    this.dir = 1;
+                }
+            }, 50);
+
+            this.frameTimer = setInterval(() => {
+                if (this.state === 'walk') {
+                    this.frame = this.frame === 0 ? 1 : 0;
+                }
+            }, 220);
+
+            this.scheduleNextBehavior();
+        },
+        scheduleNextBehavior() {
+            const delay = 4000 + Math.floor(Math.random() * 3000);
+            this.behaviorTimer = setTimeout(() => {
+                if (this.state === 'walk') {
+                    this.state = 'sit';
+                    const sitDuration = 2000 + Math.floor(Math.random() * 1200);
+                    this.behaviorTimer = setTimeout(() => {
+                        if (Math.random() < 0.35) {
+                            this.dir = this.dir === 1 ? -1 : 1;
+                        }
+                        if (this.state === 'sit') {
+                            this.state = 'walk';
+                        }
+                        this.scheduleNextBehavior();
+                    }, sitDuration);
+                } else {
+                    this.scheduleNextBehavior();
+                }
+            }, delay);
+        },
+        pet() {
+            if (this.heartTimer) clearTimeout(this.heartTimer);
+            this.showHeart = true;
+            this.state = 'hop';
+
+            this.heartTimer = setTimeout(() => {
+                this.showHeart = false;
+                this.state = this.reducedMotion ? 'sit' : 'walk';
+            }, 1100);
+        },
+        destroy() {
+            if (this.moveTimer) clearInterval(this.moveTimer);
+            if (this.frameTimer) clearInterval(this.frameTimer);
+            if (this.behaviorTimer) clearTimeout(this.behaviorTimer);
+            if (this.heartTimer) clearTimeout(this.heartTimer);
+            if (this.onResize) window.removeEventListener('resize', this.onResize);
+        },
+    };
+};
+
 window.Alpine = Alpine;
 Alpine.start();

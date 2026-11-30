@@ -74,7 +74,7 @@
     </main>
 
     <footer class="mt-20 border-t-2 border-[#141418] bg-[#FFFDF7]">
-        <div class="mx-auto flex max-w-6xl flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-4 py-8 sm:px-6">
+        <div class="mx-auto flex max-w-6xl flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-4 pt-8 pb-12 sm:px-6">
             <div>
                 <p class="font-pixel text-xs text-[#141418]">{{ config('portfolio.profile.name') }}</p>
                 <p class="mt-1 text-sm text-[#4A4A55]">{{ __('portfolio.footer.built_with') }}</p>
@@ -92,5 +92,7 @@
             </div>
         </div>
     </footer>
+
+    @include('components.pixel-pet')
 </body>
 </html>

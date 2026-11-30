@@ -23,6 +23,7 @@ return [
         ],
         'cv_path' => public_path('cv/cv.pdf'),
         'photo_path' => env('PORTFOLIO_PHOTO_PATH', 'images/profile.jpg'),
+        'pixel_photo_path' => env('PORTFOLIO_PIXEL_PHOTO_PATH', 'images/profile-pixel.jpg'),
     ],
 
     'projects' => [

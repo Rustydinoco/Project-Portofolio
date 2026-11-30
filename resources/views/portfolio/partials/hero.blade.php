@@ -58,7 +58,7 @@
                     <rect x="6" y="0" width="6" height="6" fill="#D97706"/>
                 </svg>
 
-                <div class="pixel-card p-5" x-data="pixelPortrait(@js($photoUrl))">
+                <div class="pixel-card p-5" x-data="pixelPortrait(@js($photoUrl), @js($pixelPhotoUrl))">
                     <div class="flex items-center justify-between gap-2 border-b-2 border-[#141418] pb-3">
                         <span class="font-pixel text-[11px]">PLAYER_CARD.SYS</span>
 
@@ -95,11 +95,19 @@
                                      alt="{{ $profile['name'] }}"
                                      class="h-full w-full object-cover object-top cursor-pointer select-none">
 
-                                <canvas x-ref="canvas"
-                                        x-show="isPixelMode && ready"
-                                        x-cloak
-                                        aria-hidden="true"
-                                        class="pixel-canvas absolute inset-0 h-full w-full cursor-pointer"></canvas>
+                                @if ($pixelPhotoUrl)
+                                    <img src="{{ $pixelPhotoUrl }}"
+                                         alt="{{ $profile['name'] }} (Pixel Character)"
+                                         x-show="isPixelMode"
+                                         x-cloak
+                                         class="pixel-canvas pixel-char-idle absolute inset-0 h-full w-full object-cover object-top cursor-pointer select-none bg-[#FAF8F2]">
+                                @else
+                                    <canvas x-ref="canvas"
+                                            x-show="isPixelMode && ready"
+                                            x-cloak
+                                            aria-hidden="true"
+                                            class="pixel-canvas absolute inset-0 h-full w-full cursor-pointer"></canvas>
+                                @endif
 
                                 <span x-show="isPixelMode"
                                       x-cloak

@@ -31,22 +31,26 @@ class PortfolioController extends Controller
             'profile' => $profile,
             'projects' => $projects,
             'cvAvailable' => $cvPath !== '' && File::exists($cvPath),
-            'photoUrl' => $this->resolvePhotoUrl($profile),
+            'photoUrl' => $this->resolvePhotoUrl($profile, 'photo_path', ['images/profile.jpg', 'images/profile.jpeg', 'images/profile.png', 'images/profile.webp']),
+            'pixelPhotoUrl' => $this->resolvePhotoUrl($profile, 'pixel_photo_path', ['images/profile-pixel.png', 'images/profile-pixel.jpg', 'images/profile-pixel.jpeg', 'images/profile-pixel.webp']),
             'radarPosts' => $radarPosts,
             'radarTags' => $allTags,
             'reactedSlugs' => (array) $request->session()->get('radar_reacted', []),
         ]);
     }
 
-    private function resolvePhotoUrl(array $profile): ?string
+    /**
+     * @param  array<int, string>  $fallbackCandidates
+     */
+    private function resolvePhotoUrl(array $profile, string $configKey, array $fallbackCandidates): ?string
     {
-        $configured = ltrim(trim((string) ($profile['photo_path'] ?? '')), '/');
+        $configured = ltrim(trim((string) ($profile[$configKey] ?? '')), '/');
 
         if ($configured !== '') {
             return File::exists(public_path($configured)) ? asset($configured) : null;
         }
 
-        foreach (['images/profile.jpg', 'images/profile.jpeg', 'images/profile.png', 'images/profile.webp'] as $candidate) {
+        foreach ($fallbackCandidates as $candidate) {
             if (File::exists(public_path($candidate))) {
                 return asset($candidate);
             }

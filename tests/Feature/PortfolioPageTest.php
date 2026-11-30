@@ -40,7 +40,16 @@ class PortfolioPageTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('pixelPortrait')
-            ->assertSee('images/profile.jpg');
+            ->assertSee('images/profile.jpg')
+            ->assertSee('images/profile-pixel.jpg');
+
+        config()->set('portfolio.profile.pixel_photo_path', 'images/missing-pixel.jpg');
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('images/profile.jpg')
+            ->assertSee('x-ref="canvas"', false)
+            ->assertDontSee('images/missing-pixel.jpg');
 
         config()->set('portfolio.profile.photo_path', 'images/missing-portrait.jpg');
 

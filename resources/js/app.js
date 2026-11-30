@@ -168,9 +168,11 @@ window.techRadarBoard = function techRadarBoard(initialPosts, reactedSlugs) {
     };
 };
 
-window.pixelPortrait = function pixelPortrait(src) {
+window.pixelPortrait = function pixelPortrait(src, pixelSrc = null) {
     return {
         src,
+        pixelSrc,
+        hasSprite: Boolean(pixelSrc),
         pixelated: false,
         hovered: false,
         ready: false,
@@ -183,6 +185,11 @@ window.pixelPortrait = function pixelPortrait(src) {
         },
         init() {
             if (!this.src) return;
+
+            if (this.hasSprite) {
+                this.ready = true;
+                return;
+            }
 
             const img = new Image();
             img.onload = () => {

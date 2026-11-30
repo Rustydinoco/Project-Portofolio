@@ -216,6 +216,15 @@
     image-rendering: crisp-edges;
 }
 
+@keyframes pixelCharIdle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+}
+
+.pixel-char-idle {
+    animation: pixelCharIdle 1.4s steps(2, end) infinite;
+}
+
 .hero-enter {
     animation: heroEnter 0.38s steps(6, end) both;
 }
@@ -238,6 +247,7 @@
     .pixel-float-delayed,
     .pixel-sparkle,
     .pixel-cursor,
+    .pixel-char-idle,
     .hero-enter {
         animation: none !important;
     }

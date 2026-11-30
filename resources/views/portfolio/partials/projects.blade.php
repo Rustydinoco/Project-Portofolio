@@ -18,9 +18,12 @@
         @foreach ($projects as $project)
             @php
                 $projectKey = $project['key'];
-                $liveHref = $project['type'] === 'github'
-                    ? (! empty($project['repo_slug']) ? 'https://github.com/' . $project['repo_slug'] : '')
-                    : (string) ($project['url'] ?? '');
+                if ($project['type'] === 'github') {
+                    $slug = \App\Services\ProjectStatusService::normalizeGithubSlug((string) ($project['repo_slug'] ?? ''));
+                    $liveHref = $slug !== '' ? 'https://github.com/' . $slug : '';
+                } else {
+                    $liveHref = (string) ($project['url'] ?? '');
+                }
             @endphp
             <article class="pixel-card pixel-card-interactive flex flex-col justify-between p-5">
                 <div>

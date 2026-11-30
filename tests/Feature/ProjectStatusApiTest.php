@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
@@ -56,5 +57,41 @@ class ProjectStatusApiTest extends TestCase
 
         $this->getJson('/api/status')->assertOk();
         Http::assertSentCount(3);
+    }
+
+    public function test_github_full_url_is_normalized_to_owner_repo_slug(): void
+    {
+        Http::fake([
+            'https://api.github.com/repos/Rustydinoco/Url_Shortener_Lab' => Http::response([
+                'stargazers_count' => 3,
+                'language' => 'Python',
+                'pushed_at' => '2026-11-20T08:00:00Z',
+            ], 200),
+        ]);
+
+        config()->set('portfolio.projects.0.url', '');
+        config()->set('portfolio.projects.1.url', '');
+        config()->set('portfolio.projects.2.repo_slug', 'https://github.com/Rustydinoco/Url_Shortener_Lab/');
+
+        $this->getJson('/api/status')
+            ->assertOk()
+            ->assertJsonPath('projects.url_shortener.status', 'online')
+            ->assertJsonPath('projects.url_shortener.meta.stars', 3)
+            ->assertJsonPath('projects.url_shortener.meta.language', 'Python');
+    }
+
+    public function test_connection_exception_returns_unavailable_without_500(): void
+    {
+        Http::fake(function (): void {
+            throw new ConnectionException('Connection timed out');
+        });
+
+        config()->set('portfolio.projects.0.url', 'https://ukm.example.com');
+        config()->set('portfolio.projects.1.url', '');
+        config()->set('portfolio.projects.2.repo_slug', '');
+
+        $this->getJson('/api/status')
+            ->assertOk()
+            ->assertJsonPath('projects.ukm_app.status', 'unavailable');
     }
 }

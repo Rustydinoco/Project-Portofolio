@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use Composer\CaBundle\CaBundle;
+use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Throwable;
@@ -9,6 +11,17 @@ use Throwable;
 class ProjectStatusService
 {
     public const CACHE_TTL_SECONDS = 300;
+
+    public const UNAVAILABLE_CACHE_TTL_SECONDS = 30;
+
+    public static function normalizeGithubSlug(string $value): string
+    {
+        $slug = trim($value);
+        $slug = preg_replace('#^https?://(?:www\.)?github\.com/#i', '', $slug) ?? $slug;
+        $slug = preg_replace('/\.git$/i', '', $slug) ?? $slug;
+
+        return trim($slug, '/');
+    }
 
     /**
      * @return array<string, array{status: string, checked_at: string, meta: array<string, mixed>}>
@@ -21,7 +34,7 @@ class ProjectStatusService
             $key = $project['key'];
             $type = $project['type'] ?? 'web';
             $target = $type === 'github'
-                ? trim((string) ($project['repo_slug'] ?? ''))
+                ? self::normalizeGithubSlug((string) ($project['repo_slug'] ?? ''))
                 : trim((string) ($project['url'] ?? ''));
 
             if ($target === '') {
@@ -35,17 +48,38 @@ class ProjectStatusService
             }
 
             $cacheKey = 'portfolio:status:'.$key.':'.md5($target);
+            $cached = Cache::get($cacheKey);
 
-            $results[$key] = Cache::remember(
-                $cacheKey,
-                self::CACHE_TTL_SECONDS,
-                fn () => $type === 'github'
-                    ? $this->checkGithubRepo($target)
-                    : $this->checkHttpEndpoint($target),
-            );
+            if (is_array($cached)) {
+                $results[$key] = $cached;
+
+                continue;
+            }
+
+            $result = $type === 'github'
+                ? $this->checkGithubRepo($target)
+                : $this->checkHttpEndpoint($target);
+
+            $ttl = $result['status'] === 'online'
+                ? self::CACHE_TTL_SECONDS
+                : self::UNAVAILABLE_CACHE_TTL_SECONDS;
+
+            Cache::put($cacheKey, $result, $ttl);
+
+            $results[$key] = $result;
         }
 
         return $results;
+    }
+
+    private function httpClient(): PendingRequest
+    {
+        return Http::withOptions([
+            'verify' => CaBundle::getSystemCaRootBundlePath(),
+        ])
+            ->timeout(6)
+            ->connectTimeout(3)
+            ->withHeaders(['User-Agent' => 'InternshipPortfolioHealthCheck/1.0']);
     }
 
     /**
@@ -56,10 +90,7 @@ class ProjectStatusService
         $checkedAt = now()->toIso8601String();
 
         try {
-            $response = Http::timeout(3)
-                ->connectTimeout(2)
-                ->withHeaders(['User-Agent' => 'InternshipPortfolioHealthCheck/1.0'])
-                ->get($url);
+            $response = $this->httpClient()->get($url);
 
             $isUp = $response->status() >= 200 && $response->status() < 400;
 
@@ -87,12 +118,8 @@ class ProjectStatusService
         $checkedAt = now()->toIso8601String();
 
         try {
-            $response = Http::timeout(3)
-                ->connectTimeout(2)
-                ->withHeaders([
-                    'Accept' => 'application/vnd.github+json',
-                    'User-Agent' => 'InternshipPortfolioHealthCheck/1.0',
-                ])
+            $response = $this->httpClient()
+                ->withHeaders(['Accept' => 'application/vnd.github+json'])
                 ->get('https://api.github.com/repos/'.$repoSlug);
 
             if (! $response->successful()) {

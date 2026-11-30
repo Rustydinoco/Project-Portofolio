@@ -41,21 +41,11 @@
 
         <div class="hero-enter hero-enter-3 lg:col-span-5">
             <div class="relative mx-auto max-w-sm lg:ml-auto lg:mr-0">
-                {{-- Floating 8-bit micro-sprites around the portrait card --}}
-                <svg viewBox="0 0 12 12" class="pixel-sparkle pointer-events-none absolute -top-4 -right-3 z-10 h-6 w-6" aria-hidden="true">
+                {{-- Crisp static 8-bit corner accent --}}
+                <svg viewBox="0 0 12 12" class="pointer-events-none absolute -top-3 -right-3 z-10 h-5 w-5" aria-hidden="true">
                     <rect x="5" y="0" width="2" height="12" fill="#D97706"/>
                     <rect x="0" y="5" width="12" height="2" fill="#D97706"/>
                     <rect x="4" y="4" width="4" height="4" fill="#FFFDF7"/>
-                </svg>
-
-                <svg viewBox="0 0 10 10" class="pixel-float pointer-events-none absolute -left-4 top-12 z-10 h-5 w-5" aria-hidden="true">
-                    <rect x="1" y="1" width="8" height="8" fill="#0D9488"/>
-                    <rect x="3" y="3" width="4" height="4" fill="#FFFDF7"/>
-                </svg>
-
-                <svg viewBox="0 0 12 8" class="pixel-float-delayed pointer-events-none absolute -bottom-3 -left-2 z-10 h-4 w-6" aria-hidden="true">
-                    <rect x="0" y="2" width="4" height="4" fill="#141418"/>
-                    <rect x="6" y="0" width="6" height="6" fill="#D97706"/>
                 </svg>
 
                 <div class="pixel-card p-5" x-data="pixelPortrait(@js($photoUrl), @js($pixelPhotoUrl))">
@@ -93,19 +83,21 @@
                             @if ($photoUrl)
                                 <img src="{{ $photoUrl }}"
                                      alt="{{ $profile['name'] }}"
+                                     fetchpriority="high"
                                      :class="isPixelMode ? 'opacity-0 scale-[1.03]' : 'opacity-100 scale-100'"
-                                     class="h-full w-full object-cover object-top cursor-pointer select-none transition-all duration-500 ease-out">
+                                     class="h-full w-full object-cover object-top cursor-pointer select-none transition-[opacity,transform] duration-300 ease-out">
 
                                 @if ($pixelPhotoUrl)
                                     <img src="{{ $pixelPhotoUrl }}"
                                          alt="{{ $profile['name'] }} (Pixel Character)"
-                                         :class="isPixelMode ? 'opacity-100 scale-100 pixel-char-idle' : 'opacity-0 scale-95 pointer-events-none'"
-                                         class="pixel-canvas absolute inset-0 h-full w-full object-cover object-top cursor-pointer select-none bg-[#FAF8F2] transition-all duration-500 ease-out">
+                                         decoding="async"
+                                         :class="isPixelMode ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'"
+                                         class="pixel-canvas absolute inset-0 h-full w-full object-cover object-top cursor-pointer select-none bg-[#FAF8F2] transition-[opacity,transform] duration-300 ease-out">
                                 @else
                                     <canvas x-ref="canvas"
                                             :class="isPixelMode && ready ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'"
                                             aria-hidden="true"
-                                            class="pixel-canvas absolute inset-0 h-full w-full cursor-pointer transition-all duration-500 ease-out"></canvas>
+                                            class="pixel-canvas absolute inset-0 h-full w-full cursor-pointer transition-[opacity,transform] duration-300 ease-out"></canvas>
                                 @endif
 
                                 <span x-show="isPixelMode"

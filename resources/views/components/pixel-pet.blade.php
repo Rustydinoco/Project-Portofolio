@@ -1,7 +1,8 @@
 <div class="pixel-pet-stage pointer-events-none fixed inset-x-0 bottom-0 z-30 h-20 overflow-x-hidden"
      x-data="pixelPet()">
-    <div class="absolute bottom-1 will-change-transform"
-         :style="`transform: translateX(${x}px)`">
+    <div x-ref="walker"
+         class="absolute bottom-1 will-change-transform"
+         style="transform: translate3d(24px, 0, 0)">
         <button type="button"
                 @click="pet()"
                 @keydown.enter.prevent="pet()"

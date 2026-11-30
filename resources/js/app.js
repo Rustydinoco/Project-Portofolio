@@ -49,18 +49,34 @@ window.urlShortenerLab = function urlShortenerLab(shortenUrl, statsUrl) {
         createdLink: null,
         copied: false,
         loadingStats: false,
-        stats: { total_clicks: 0, links: [], recent_clicks: [], device_breakdown: {} },
+        stats: { total_clicks: 0, links: [], recent_clicks: [] },
         pollTimer: null,
+        observer: null,
+        isVisible: false,
         async init() {
             await this.fetchStats();
+
+            if ('IntersectionObserver' in window) {
+                this.observer = new IntersectionObserver(
+                    (entries) => {
+                        this.isVisible = Boolean(entries[0]?.isIntersecting);
+                    },
+                    { threshold: 0.1 },
+                );
+                this.observer.observe(this.$el);
+            } else {
+                this.isVisible = true;
+            }
+
             this.pollTimer = setInterval(() => {
-                if (!document.hidden) {
+                if (!document.hidden && this.isVisible) {
                     this.fetchStats();
                 }
             }, 5000);
         },
         destroy() {
             if (this.pollTimer) clearInterval(this.pollTimer);
+            if (this.observer) this.observer.disconnect();
         },
         async shorten() {
             this.errorMessage = '';
@@ -127,6 +143,8 @@ window.urlShortenerLab = function urlShortenerLab(shortenUrl, statsUrl) {
 };
 
 window.techRadarBoard = function techRadarBoard(initialPosts, reactedSlugs) {
+    const inFlight = new Set();
+
     return {
         posts: initialPosts,
         reacted: reactedSlugs || [],
@@ -146,7 +164,8 @@ window.techRadarBoard = function techRadarBoard(initialPosts, reactedSlugs) {
             return this.reacted.includes(slug);
         },
         async react(slug) {
-            if (this.hasReacted(slug)) return;
+            if (this.hasReacted(slug) || inFlight.has(slug)) return;
+            inFlight.add(slug);
             try {
                 const res = await fetch(`/api/radar/${encodeURIComponent(slug)}/react`, {
                     method: 'POST',
@@ -163,6 +182,8 @@ window.techRadarBoard = function techRadarBoard(initialPosts, reactedSlugs) {
                 }
             } catch {
                 // Ignore transient errors
+            } finally {
+                inFlight.delete(slug);
             }
         },
     };
@@ -241,51 +262,70 @@ window.pixelPortrait = function pixelPortrait(src, pixelSrc = null) {
 };
 
 window.pixelPet = function pixelPet() {
+    let posX = 24;
+    let rafId = null;
+    let lastDraw = 0;
+    let frameTimer = null;
+    let behaviorTimer = null;
+    let heartTimer = null;
+    let onResize = null;
+
     return {
-        x: 24,
         dir: 1,
         state: 'walk',
         frame: 0,
         showHeart: false,
-        rafId: null,
-        lastTime: null,
-        frameTimer: null,
-        behaviorTimer: null,
-        heartTimer: null,
-        onResize: null,
         init() {
-            this.onResize = () => {
-                const maxX = Math.max(16, window.innerWidth - 64);
-                if (this.x > maxX) this.x = maxX;
+            const walker = this.$refs.walker;
+            const clampMax = () => Math.max(16, window.innerWidth - 64);
+
+            onResize = () => {
+                const maxX = clampMax();
+                if (posX > maxX && walker) {
+                    posX = maxX;
+                    walker.style.transform = `translate3d(${Math.round(posX)}px, 0, 0)`;
+                }
             };
-            window.addEventListener('resize', this.onResize);
+            window.addEventListener('resize', onResize, { passive: true });
 
             const step = (timestamp) => {
-                if (this.lastTime === null) {
-                    this.lastTime = timestamp;
+                if (document.hidden) {
+                    lastDraw = timestamp;
+                    rafId = requestAnimationFrame(step);
+                    return;
                 }
-                const dt = Math.min(0.1, (timestamp - this.lastTime) / 1000);
-                this.lastTime = timestamp;
 
-                if (this.state === 'walk') {
-                    const maxX = Math.max(16, window.innerWidth - 64);
-                    this.x += this.dir * 48 * dt;
-                    if (this.x >= maxX) {
-                        this.x = maxX;
-                        this.dir = -1;
-                    } else if (this.x <= 16) {
-                        this.x = 16;
-                        this.dir = 1;
+                if (lastDraw === 0) {
+                    lastDraw = timestamp;
+                }
+
+                // Authentic 8-bit ~24fps step without triggering Alpine reactive proxies
+                const elapsed = timestamp - lastDraw;
+                if (elapsed >= 42) {
+                    const dt = Math.min(0.1, elapsed / 1000);
+                    lastDraw = timestamp;
+
+                    if (this.state === 'walk' && walker) {
+                        const maxX = clampMax();
+                        posX += this.dir * 48 * dt;
+                        if (posX >= maxX) {
+                            posX = maxX;
+                            this.dir = -1;
+                        } else if (posX <= 16) {
+                            posX = 16;
+                            this.dir = 1;
+                        }
+                        walker.style.transform = `translate3d(${Math.round(posX)}px, 0, 0)`;
                     }
                 }
 
-                this.rafId = requestAnimationFrame(step);
+                rafId = requestAnimationFrame(step);
             };
 
-            this.rafId = requestAnimationFrame(step);
+            rafId = requestAnimationFrame(step);
 
-            this.frameTimer = setInterval(() => {
-                if (this.state === 'walk') {
+            frameTimer = setInterval(() => {
+                if (!document.hidden && this.state === 'walk') {
                     this.frame = this.frame === 0 ? 1 : 0;
                 }
             }, 220);
@@ -294,11 +334,11 @@ window.pixelPet = function pixelPet() {
         },
         scheduleNextBehavior() {
             const delay = 5000 + Math.floor(Math.random() * 3000);
-            this.behaviorTimer = setTimeout(() => {
+            behaviorTimer = setTimeout(() => {
                 if (this.state === 'walk') {
                     this.state = 'sit';
                     const sitDuration = 1800 + Math.floor(Math.random() * 1000);
-                    this.behaviorTimer = setTimeout(() => {
+                    behaviorTimer = setTimeout(() => {
                         if (Math.random() < 0.35) {
                             this.dir = this.dir === 1 ? -1 : 1;
                         }
@@ -313,21 +353,21 @@ window.pixelPet = function pixelPet() {
             }, delay);
         },
         pet() {
-            if (this.heartTimer) clearTimeout(this.heartTimer);
+            if (heartTimer) clearTimeout(heartTimer);
             this.showHeart = true;
             this.state = 'hop';
 
-            this.heartTimer = setTimeout(() => {
+            heartTimer = setTimeout(() => {
                 this.showHeart = false;
                 this.state = 'walk';
             }, 1100);
         },
         destroy() {
-            if (this.rafId !== null) cancelAnimationFrame(this.rafId);
-            if (this.frameTimer) clearInterval(this.frameTimer);
-            if (this.behaviorTimer) clearTimeout(this.behaviorTimer);
-            if (this.heartTimer) clearTimeout(this.heartTimer);
-            if (this.onResize) window.removeEventListener('resize', this.onResize);
+            if (rafId !== null) cancelAnimationFrame(rafId);
+            if (frameTimer) clearInterval(frameTimer);
+            if (behaviorTimer) clearTimeout(behaviorTimer);
+            if (heartTimer) clearTimeout(heartTimer);
+            if (onResize) window.removeEventListener('resize', onResize);
         },
     };
 };

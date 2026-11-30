@@ -18,7 +18,11 @@ class PortfolioController extends Controller
         $profile = config('portfolio.profile', []);
         $projects = config('portfolio.projects', []);
         $cvPath = (string) ($profile['cv_path'] ?? '');
-        $radarPosts = $radarRepository->all($locale);
+        $radarPosts = array_map(static function (array $post): array {
+            unset($post['body_html']);
+
+            return $post;
+        }, $radarRepository->all($locale));
 
         $allTags = collect($radarPosts)
             ->flatMap(fn (array $post) => $post['tags'])

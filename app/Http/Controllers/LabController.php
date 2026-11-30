@@ -88,31 +88,29 @@ class LabController extends Controller
                     ->orWhere('expires_at', '>', now());
             })
             ->orderByDesc('created_at')
+            ->orderByDesc('id')
             ->limit(20)
             ->get();
 
         $linkIds = $links->pluck('id');
 
-        $recentClicks = ShortLinkClick::query()
-            ->with('shortLink:id,code')
-            ->whereIn('short_link_id', $linkIds)
-            ->orderByDesc('clicked_at')
-            ->limit(15)
-            ->get()
-            ->map(fn (ShortLinkClick $click) => [
-                'code' => $click->shortLink?->code,
-                'device_type' => $click->device_type,
-                'browser' => $click->browser,
-                'referrer_host' => $click->referrer_host,
-                'clicked_at' => $click->clicked_at?->toIso8601String(),
-            ])
-            ->values();
-
-        $deviceBreakdown = ShortLinkClick::query()
-            ->whereIn('short_link_id', $linkIds)
-            ->selectRaw('device_type, COUNT(*) as total')
-            ->groupBy('device_type')
-            ->pluck('total', 'device_type');
+        $recentClicks = $linkIds->isEmpty()
+            ? collect()
+            : ShortLinkClick::query()
+                ->with('shortLink:id,code')
+                ->whereIn('short_link_id', $linkIds)
+                ->orderByDesc('clicked_at')
+                ->orderByDesc('id')
+                ->limit(15)
+                ->get()
+                ->map(fn (ShortLinkClick $click) => [
+                    'code' => $click->shortLink?->code,
+                    'device_type' => $click->device_type,
+                    'browser' => $click->browser,
+                    'referrer_host' => $click->referrer_host,
+                    'clicked_at' => $click->clicked_at?->toIso8601String(),
+                ])
+                ->values();
 
         return response()->json([
             'total_clicks' => (int) $links->sum('click_count'),
@@ -125,7 +123,6 @@ class LabController extends Controller
                 'created_at' => $link->created_at?->toIso8601String(),
             ])->values(),
             'recent_clicks' => $recentClicks,
-            'device_breakdown' => $deviceBreakdown,
         ]);
     }
 

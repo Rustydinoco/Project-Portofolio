@@ -174,16 +174,6 @@
     animation: pixelPulse 1.8s steps(2, end) infinite;
 }
 
-@keyframes pixelFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
-}
-
-@keyframes pixelSparkle {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(0.85); }
-}
-
 @keyframes pixelCursorBlink {
     0%, 100% { opacity: 1; }
     50% { opacity: 0; }
@@ -194,18 +184,6 @@
     to { opacity: 1; transform: translateY(0); }
 }
 
-.pixel-float {
-    animation: pixelFloat 2.4s steps(4, end) infinite;
-}
-
-.pixel-float-delayed {
-    animation: pixelFloat 2.4s steps(4, end) 1.2s infinite;
-}
-
-.pixel-sparkle {
-    animation: pixelSparkle 1.6s steps(2, end) infinite;
-}
-
 .pixel-cursor {
     display: inline-block;
     animation: pixelCursorBlink 1s steps(2, end) infinite;
@@ -214,15 +192,6 @@
 .pixel-canvas {
     image-rendering: pixelated;
     image-rendering: crisp-edges;
-}
-
-@keyframes pixelCharIdle {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-2px); }
-}
-
-.pixel-char-idle {
-    animation: pixelCharIdle 1.4s steps(2, end) infinite;
 }
 
 @keyframes pixelPetHop {

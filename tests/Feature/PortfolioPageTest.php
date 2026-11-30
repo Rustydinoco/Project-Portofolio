@@ -42,7 +42,7 @@ class PortfolioPageTest extends TestCase
             ->assertSee('pixelPortrait')
             ->assertSee('images/profile.jpg')
             ->assertSee('images/profile-pixel.jpg')
-            ->assertSee('duration-500');
+            ->assertSee('duration-300');
 
         config()->set('portfolio.profile.pixel_photo_path', 'images/missing-pixel.jpg');
 

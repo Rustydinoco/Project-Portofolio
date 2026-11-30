@@ -247,39 +247,42 @@ window.pixelPet = function pixelPet() {
         state: 'walk',
         frame: 0,
         showHeart: false,
-        reducedMotion: false,
-        moveTimer: null,
+        rafId: null,
+        lastTime: null,
         frameTimer: null,
         behaviorTimer: null,
         heartTimer: null,
         onResize: null,
         init() {
-            this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-            if (this.reducedMotion) {
-                this.state = 'sit';
-                this.x = Math.max(24, window.innerWidth - 84);
-                return;
-            }
-
             this.onResize = () => {
                 const maxX = Math.max(16, window.innerWidth - 64);
                 if (this.x > maxX) this.x = maxX;
             };
             window.addEventListener('resize', this.onResize);
 
-            this.moveTimer = setInterval(() => {
-                if (this.state !== 'walk') return;
-                const maxX = Math.max(16, window.innerWidth - 64);
-                this.x += this.dir * 2.2;
-                if (this.x >= maxX) {
-                    this.x = maxX;
-                    this.dir = -1;
-                } else if (this.x <= 16) {
-                    this.x = 16;
-                    this.dir = 1;
+            const step = (timestamp) => {
+                if (this.lastTime === null) {
+                    this.lastTime = timestamp;
                 }
-            }, 50);
+                const dt = Math.min(0.1, (timestamp - this.lastTime) / 1000);
+                this.lastTime = timestamp;
+
+                if (this.state === 'walk') {
+                    const maxX = Math.max(16, window.innerWidth - 64);
+                    this.x += this.dir * 48 * dt;
+                    if (this.x >= maxX) {
+                        this.x = maxX;
+                        this.dir = -1;
+                    } else if (this.x <= 16) {
+                        this.x = 16;
+                        this.dir = 1;
+                    }
+                }
+
+                this.rafId = requestAnimationFrame(step);
+            };
+
+            this.rafId = requestAnimationFrame(step);
 
             this.frameTimer = setInterval(() => {
                 if (this.state === 'walk') {
@@ -290,11 +293,11 @@ window.pixelPet = function pixelPet() {
             this.scheduleNextBehavior();
         },
         scheduleNextBehavior() {
-            const delay = 4000 + Math.floor(Math.random() * 3000);
+            const delay = 5000 + Math.floor(Math.random() * 3000);
             this.behaviorTimer = setTimeout(() => {
                 if (this.state === 'walk') {
                     this.state = 'sit';
-                    const sitDuration = 2000 + Math.floor(Math.random() * 1200);
+                    const sitDuration = 1800 + Math.floor(Math.random() * 1000);
                     this.behaviorTimer = setTimeout(() => {
                         if (Math.random() < 0.35) {
                             this.dir = this.dir === 1 ? -1 : 1;
@@ -316,11 +319,11 @@ window.pixelPet = function pixelPet() {
 
             this.heartTimer = setTimeout(() => {
                 this.showHeart = false;
-                this.state = this.reducedMotion ? 'sit' : 'walk';
+                this.state = 'walk';
             }, 1100);
         },
         destroy() {
-            if (this.moveTimer) clearInterval(this.moveTimer);
+            if (this.rafId !== null) cancelAnimationFrame(this.rafId);
             if (this.frameTimer) clearInterval(this.frameTimer);
             if (this.behaviorTimer) clearTimeout(this.behaviorTimer);
             if (this.heartTimer) clearTimeout(this.heartTimer);

@@ -259,17 +259,3 @@
 .hero-enter-3 {
     animation-delay: 0.23s;
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .pixel-led-live,
-    .pixel-float,
-    .pixel-float-delayed,
-    .pixel-sparkle,
-    .pixel-cursor,
-    .pixel-char-idle,
-    .pixel-pet-hop,
-    .pixel-heart-pop,
-    .hero-enter {
-        animation: none !important;
-    }
-}

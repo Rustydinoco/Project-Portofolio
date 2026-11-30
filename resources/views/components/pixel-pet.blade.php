@@ -1,4 +1,4 @@
-<div class="pixel-pet-stage pointer-events-none fixed inset-x-0 bottom-0 z-30 h-14 overflow-hidden"
+<div class="pixel-pet-stage pointer-events-none fixed inset-x-0 bottom-0 z-30 h-20 overflow-x-hidden"
      x-data="pixelPet()">
     <div class="absolute bottom-1 will-change-transform"
          :style="`transform: translateX(${x}px)`">

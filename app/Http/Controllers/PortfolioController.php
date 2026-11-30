@@ -31,10 +31,28 @@ class PortfolioController extends Controller
             'profile' => $profile,
             'projects' => $projects,
             'cvAvailable' => $cvPath !== '' && File::exists($cvPath),
+            'photoUrl' => $this->resolvePhotoUrl($profile),
             'radarPosts' => $radarPosts,
             'radarTags' => $allTags,
             'reactedSlugs' => (array) $request->session()->get('radar_reacted', []),
         ]);
+    }
+
+    private function resolvePhotoUrl(array $profile): ?string
+    {
+        $configured = ltrim(trim((string) ($profile['photo_path'] ?? '')), '/');
+
+        if ($configured !== '') {
+            return File::exists(public_path($configured)) ? asset($configured) : null;
+        }
+
+        foreach (['images/profile.jpg', 'images/profile.jpeg', 'images/profile.png', 'images/profile.webp'] as $candidate) {
+            if (File::exists(public_path($candidate))) {
+                return asset($candidate);
+            }
+        }
+
+        return null;
     }
 
     public function switchLocale(Request $request, string $locale): RedirectResponse

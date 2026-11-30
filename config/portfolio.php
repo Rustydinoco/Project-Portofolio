@@ -22,6 +22,7 @@ return [
             'email' => env('PORTFOLIO_EMAIL', 'email.kamu@example.com'),
         ],
         'cv_path' => public_path('cv/cv.pdf'),
+        'photo_path' => env('PORTFOLIO_PHOTO_PATH', 'images/profile.jpg'),
     ],
 
     'projects' => [

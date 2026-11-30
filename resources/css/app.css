@@ -173,3 +173,72 @@
 .pixel-led-live {
     animation: pixelPulse 1.8s steps(2, end) infinite;
 }
+
+@keyframes pixelFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes pixelSparkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+@keyframes pixelCursorBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+@keyframes heroEnter {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.pixel-float {
+    animation: pixelFloat 2.4s steps(4, end) infinite;
+}
+
+.pixel-float-delayed {
+    animation: pixelFloat 2.4s steps(4, end) 1.2s infinite;
+}
+
+.pixel-sparkle {
+    animation: pixelSparkle 1.6s steps(2, end) infinite;
+}
+
+.pixel-cursor {
+    display: inline-block;
+    animation: pixelCursorBlink 1s steps(2, end) infinite;
+}
+
+.pixel-canvas {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.hero-enter {
+    animation: heroEnter 0.38s steps(6, end) both;
+}
+
+.hero-enter-1 {
+    animation-delay: 0.05s;
+}
+
+.hero-enter-2 {
+    animation-delay: 0.14s;
+}
+
+.hero-enter-3 {
+    animation-delay: 0.23s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pixel-led-live,
+    .pixel-float,
+    .pixel-float-delayed,
+    .pixel-sparkle,
+    .pixel-cursor,
+    .hero-enter {
+        animation: none !important;
+    }
+}

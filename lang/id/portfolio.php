@@ -13,6 +13,8 @@ return [
         'cv_soon' => 'CV Segera Tersedia',
         'try_lab' => 'Coba Live Mini-Lab',
         'mode_hint' => 'Ganti sudut pandang studi kasus:',
+        'pixel_mode' => '8-BIT',
+        'photo_hint' => 'Hover atau klik 8-BIT untuk mode pixel',
     ],
     'projects' => [
         'eyebrow' => '01 // PROJECT',

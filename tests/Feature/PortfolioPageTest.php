@@ -34,4 +34,19 @@ class PortfolioPageTest extends TestCase
             ->assertOk()
             ->assertSee('RabbitMQ');
     }
+
+    public function test_hero_renders_profile_photo_and_graceful_fallback_when_missing(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('pixelPortrait')
+            ->assertSee('images/profile.jpg');
+
+        config()->set('portfolio.profile.photo_path', 'images/missing-portrait.jpg');
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('pixel-avatar-fallback')
+            ->assertDontSee('images/missing-portrait.jpg');
+    }
 }

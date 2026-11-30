@@ -13,6 +13,8 @@ return [
         'cv_soon' => 'CV Coming Soon',
         'try_lab' => 'Try Live Mini-Lab',
         'mode_hint' => 'Switch case-study perspective:',
+        'pixel_mode' => '8-BIT',
+        'photo_hint' => 'Hover or click 8-BIT for pixel mode',
     ],
     'projects' => [
         'eyebrow' => '01 // PROJECTS',

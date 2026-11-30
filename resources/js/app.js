@@ -168,5 +168,70 @@ window.techRadarBoard = function techRadarBoard(initialPosts, reactedSlugs) {
     };
 };
 
+window.pixelPortrait = function pixelPortrait(src) {
+    return {
+        src,
+        pixelated: false,
+        hovered: false,
+        ready: false,
+        get isPixelMode() {
+            return Boolean(this.src) && (this.pixelated || this.hovered);
+        },
+        toggle() {
+            if (!this.src) return;
+            this.pixelated = !this.pixelated;
+        },
+        init() {
+            if (!this.src) return;
+
+            const img = new Image();
+            img.onload = () => {
+                const canvas = this.$refs.canvas;
+                if (!canvas) return;
+
+                const targetW = 352;
+                const targetH = 440;
+                const sampleW = 44;
+                const sampleH = 55;
+                const targetRatio = targetW / targetH;
+                const imgRatio = img.naturalWidth / img.naturalHeight;
+
+                let sx = 0;
+                const sy = 0;
+                let sw = img.naturalWidth;
+                let sh = img.naturalHeight;
+
+                if (imgRatio > targetRatio) {
+                    sh = img.naturalHeight;
+                    sw = sh * targetRatio;
+                    sx = (img.naturalWidth - sw) / 2;
+                } else {
+                    sw = img.naturalWidth;
+                    sh = sw / targetRatio;
+                }
+
+                const offscreen = document.createElement('canvas');
+                offscreen.width = sampleW;
+                offscreen.height = sampleH;
+                const offCtx = offscreen.getContext('2d');
+                if (!offCtx) return;
+
+                offCtx.imageSmoothingEnabled = true;
+                offCtx.drawImage(img, sx, sy, sw, sh, 0, 0, sampleW, sampleH);
+
+                canvas.width = targetW;
+                canvas.height = targetH;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return;
+
+                ctx.imageSmoothingEnabled = false;
+                ctx.drawImage(offscreen, 0, 0, sampleW, sampleH, 0, 0, targetW, targetH);
+                this.ready = true;
+            };
+            img.src = this.src;
+        },
+    };
+};
+
 window.Alpine = Alpine;
 Alpine.start();

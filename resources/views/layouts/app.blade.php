@@ -15,11 +15,28 @@
         <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
             <a href="{{ route('portfolio.index') }}" class="inline-flex items-center gap-2.5 group">
                 <span class="inline-flex h-8 w-8 items-center justify-center border-2 border-[#141418] bg-[#0D9488] shadow-[2px_2px_0_#141418]">
-                    <svg viewBox="0 0 16 16" class="h-4 w-4 fill-white" aria-hidden="true">
-                        <rect x="2" y="2" width="4" height="4"/>
-                        <rect x="6" y="6" width="4" height="4"/>
-                        <rect x="2" y="10" width="4" height="4"/>
-                        <rect x="10" y="10" width="4" height="4"/>
+                    <svg viewBox="0 0 16 16" class="pixel-canvas h-6 w-6" aria-hidden="true">
+                        {{-- Cat ears --}}
+                        <rect x="2" y="2" width="3" height="3" fill="#141418"/>
+                        <rect x="11" y="2" width="3" height="3" fill="#141418"/>
+                        <rect x="3" y="3" width="2" height="2" fill="#D97706"/>
+                        <rect x="11" y="3" width="2" height="2" fill="#D97706"/>
+                        {{-- Head outline & amber coat --}}
+                        <rect x="2" y="5" width="12" height="8" fill="#141418"/>
+                        <rect x="3" y="5" width="10" height="7" fill="#F59E0B"/>
+                        <rect x="4" y="4" width="8" height="1" fill="#141418"/>
+                        <rect x="4" y="13" width="8" height="1" fill="#141418"/>
+                        {{-- Eyes & shine --}}
+                        <rect x="4" y="7" width="2" height="2" fill="#141418"/>
+                        <rect x="10" y="7" width="2" height="2" fill="#141418"/>
+                        <rect x="4" y="7" width="1" height="1" fill="#FFFDF7"/>
+                        <rect x="10" y="7" width="1" height="1" fill="#FFFDF7"/>
+                        {{-- Snout & nose --}}
+                        <rect x="6" y="9" width="4" height="2" fill="#FFFDF7"/>
+                        <rect x="7" y="9" width="2" height="1" fill="#141418"/>
+                        {{-- Cheeks --}}
+                        <rect x="3" y="9" width="1" height="1" fill="#D97706"/>
+                        <rect x="12" y="9" width="1" height="1" fill="#D97706"/>
                     </svg>
                 </span>
                 <span class="font-pixel text-xs sm:text-sm tracking-tight text-[#141418]">

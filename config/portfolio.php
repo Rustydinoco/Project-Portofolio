@@ -27,16 +27,16 @@ return [
         'education' => [
             'university' => 'UPN "Veteran" Jawa Timur',
             'faculty' => [
-                'id' => 'Fakultas Ilmu Komputer (isi sesuai fakultasmu)',
-                'en' => 'Faculty of Computer Science (update with your faculty)',
+                'id' => 'Fakultas Ilmu Komputer ',
+                'en' => 'Faculty of Computer Science ',
             ],
             'major' => [
-                'id' => 'Program Studi Informatika / Sistem Informasi (isi sesuai prodimu)',
-                'en' => 'Informatics / Information Systems (update with your major)',
+                'id' => 'Program Studi Informatika',
+                'en' => 'Informatics',
             ],
             'period' => [
-                'id' => '2023 sampai Sekarang (Semester 6+)',
-                'en' => '2023 to Present (Semester 6+)',
+                'id' => '2024 sampai Sekarang (Semester 5)',
+                'en' => '2024 to Present (Semester 5)',
             ],
             'notes' => [
                 'id' => [
@@ -52,25 +52,25 @@ return [
         'work_experience' => [
             [
                 'role' => [
-                    'id' => 'Posisi / Freelance / Asisten Lab (isi jika ada)',
-                    'en' => 'Role / Freelance / Lab Assistant (update with yours)',
+                    'id' => 'Application Developer Intern',
+                    'en' => 'Application Developer Intern',
                 ],
                 'company' => [
-                    'id' => 'Nama Perusahaan atau Instansi',
-                    'en' => 'Company or Institution Name',
+                    'id' => 'PT.Semen Indonesia Logistik',
+                    'en' => 'PT.Semen Indonesia Logistik',
                 ],
                 'period' => [
-                    'id' => 'Bulan Tahun sampai Bulan Tahun',
-                    'en' => 'Month Year to Month Year',
+                    'id' => 'Agustus 2026 sampai Desember 2026',
+                    'en' => 'August 2026 to December 2026',
                 ],
                 'highlights' => [
                     'id' => [
-                        'Jelaskan tanggung jawab utama dan hasil nyata yang kamu kerjakan di sini.',
-                        'Tambahkan detail teknis atau kolaborasi tim singkat jika relevan.',
+                        'Mengembangkan dan membuat konfigurasi aplikasi General Service "ServiceHub" PT.Semen Indonesia Logistik',
+                        'Mendevelop aplikasi web berbasis Laravel dan Filament, serta menambahkan fitur baru sesuai kebutuhan bisnis.',
                     ],
                     'en' => [
-                        'Describe your main responsibility and concrete outcome here.',
-                        'Add brief technical or team collaboration details if relevant.',
+                        'Developed and configured the General Service "ServiceHub" application for PT.Semen Indonesia Logistik',
+                        'Developed web applications based on Laravel and Filament, and added new features according to business needs.',
                     ],
                 ],
             ],
@@ -78,21 +78,21 @@ return [
         'organization_experience' => [
             [
                 'role' => [
-                    'id' => 'Tim Web & Infrastruktur (Pengurus UKM)',
-                    'en' => 'Web & Infrastructure Team (Student Org Officer)',
+                    'id' => 'Ketua Umum',
+                    'en' => 'President',
                 ],
                 'organization' => [
-                    'id' => 'UKM Kampus (isi nama UKM kamu)',
-                    'en' => 'Campus Student Organization (update with org name)',
+                    'id' => 'UKM Marching Band "Gita Widya Agni" UPN "Veteran" Jawa Timur',
+                    'en' => 'UPN "Veteran" Jawa Timur Marching Band Student Organization "Gita Widya Agni"',
                 ],
                 'period' => [
-                    'id' => '2024 sampai 2025',
-                    'en' => '2024 to 2025',
+                    'id' => '2026',
+                    'en' => '2026',
                 ],
                 'highlights' => [
                     'id' => [
-                        'Menjalankan kembali aplikasi landing page dan back office open-source buatan alumni di Azure.',
-                        'Mengatur Nginx reverse proxy, akses SSH, dan sertifikat SSL agar operasional pengurus berjalan online.',
+                        'Membawa kembali landing page dan back office open-source buatan alumni agar bisa diakses online di Azure.',
+                        'Mengatur Nginx reverse proxy, akses SSH, dan sertifikat SSL untuk operasional harian pengurus.',
                     ],
                     'en' => [
                         'Brought an alumni-built open-source landing page and back office back online on Azure.',
@@ -130,7 +130,7 @@ return [
             'key' => 'ukm_app',
             'type' => 'web',
             'url' => env('PORTFOLIO_UKM_URL', ''),
-            'repo_slug' => '',
+            'repo_slug' => env('PORTFOLIO_UKM_REPO', ''),
             'year' => '2025',
             'badge' => [
                 'id' => 'INFRA & KOLABORASI',
@@ -158,7 +158,7 @@ return [
             'key' => 'stock_predictor',
             'type' => 'streamlit',
             'url' => env('PORTFOLIO_STREAMLIT_URL', ''),
-            'repo_slug' => '',
+            'repo_slug' => env('PORTFOLIO_STREAMLIT_REPO', ''),
             'year' => '2025',
             'badge' => [
                 'id' => 'ANALISA & APPLIED ML',

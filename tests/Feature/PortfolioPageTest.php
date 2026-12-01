@@ -108,4 +108,19 @@ class PortfolioPageTest extends TestCase
             ->assertOk()
             ->assertSee('Give Treat');
     }
+
+    public function test_project_cards_render_github_repo_links_for_ukm_and_ml_projects(): void
+    {
+        config()->set('portfolio.projects.0.url', 'https://mbgwa.duckdns.org/');
+        config()->set('portfolio.projects.0.repo_slug', 'https://github.com/Rustydinoco/ukm-app');
+        config()->set('portfolio.projects.1.url', 'https://ml.streamlit.app/');
+        config()->set('portfolio.projects.1.repo_slug', 'Rustydinoco/stock-predictor');
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('https://mbgwa.duckdns.org/')
+            ->assertSee('https://github.com/Rustydinoco/ukm-app')
+            ->assertSee('https://ml.streamlit.app/')
+            ->assertSee('https://github.com/Rustydinoco/stock-predictor');
+    }
 }

@@ -18,12 +18,9 @@
         @foreach ($projects as $project)
             @php
                 $projectKey = $project['key'];
-                if ($project['type'] === 'github') {
-                    $slug = \App\Services\ProjectStatusService::normalizeGithubSlug((string) ($project['repo_slug'] ?? ''));
-                    $liveHref = $slug !== '' ? 'https://github.com/' . $slug : '';
-                } else {
-                    $liveHref = (string) ($project['url'] ?? '');
-                }
+                $repoSlug = \App\Services\ProjectStatusService::normalizeGithubSlug((string) ($project['repo_slug'] ?? ''));
+                $repoHref = $repoSlug !== '' ? 'https://github.com/' . $repoSlug : '';
+                $liveHref = $project['type'] === 'github' ? '' : trim((string) ($project['url'] ?? ''));
             @endphp
             <article class="pixel-card pixel-card-interactive flex flex-col justify-between p-5">
                 <div>
@@ -82,8 +79,8 @@
                     <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
                         @if ($project['type'] === 'github')
                             <div class="flex flex-wrap items-center gap-2">
-                                @if ($liveHref !== '')
-                                    <a href="{{ $liveHref }}" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-ghost text-[11px] py-1.5 px-3">
+                                @if ($repoHref !== '')
+                                    <a href="{{ $repoHref }}" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-ghost text-[11px] py-1.5 px-3">
                                         {{ __('portfolio.projects.view_repo') }}
                                     </a>
                                 @endif
@@ -95,10 +92,19 @@
                                 <span class="font-mono text-[11px] text-[#4A4A55]"
                                       x-text="`${metaFor('{{ $projectKey }}').language} · ★ ${metaFor('{{ $projectKey }}').stars ?? 0}`"></span>
                             </template>
-                        @elseif ($liveHref !== '')
-                            <a href="{{ $liveHref }}" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-primary text-[11px] py-1.5 px-3">
-                                {{ __('portfolio.projects.visit_live') }} -&gt;
-                            </a>
+                        @elseif ($liveHref !== '' || $repoHref !== '')
+                            <div class="flex flex-wrap items-center gap-2">
+                                @if ($liveHref !== '')
+                                    <a href="{{ $liveHref }}" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-primary text-[11px] py-1.5 px-3">
+                                        {{ __('portfolio.projects.visit_live') }} -&gt;
+                                    </a>
+                                @endif
+                                @if ($repoHref !== '')
+                                    <a href="{{ $repoHref }}" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-ghost text-[11px] py-1.5 px-3">
+                                        {{ __('portfolio.projects.view_repo') }}
+                                    </a>
+                                @endif
+                            </div>
                         @else
                             <span class="font-mono text-[11px] text-[#4A4A55]">
                                 .env: {{ $projectKey === 'ukm_app' ? 'PORTFOLIO_UKM_URL' : 'PORTFOLIO_STREAMLIT_URL' }}

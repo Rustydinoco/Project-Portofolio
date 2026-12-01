@@ -26,6 +26,12 @@ return [
         'label_major' => 'Program Studi',
         'label_period' => 'Periode',
         'empty_experience' => 'Belum ada data ditambahkan.',
+        'neko_treat' => 'Beri Ikan',
+        'neko_pets' => 'ELUS',
+        'neko_walking' => 'JALAN',
+        'neko_sitting' => 'DUDUK',
+        'neko_happy' => 'SENANG',
+        'neko_sleep_aria' => 'Bangunkan kucing pixel',
     ],
     'projects' => [
         'eyebrow' => '01 // PROJECT',

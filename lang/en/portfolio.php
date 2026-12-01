@@ -26,6 +26,12 @@ return [
         'label_major' => 'Major',
         'label_period' => 'Period',
         'empty_experience' => 'No entries added yet.',
+        'neko_treat' => 'Give Treat',
+        'neko_pets' => 'PETS',
+        'neko_walking' => 'WALKING',
+        'neko_sitting' => 'SITTING',
+        'neko_happy' => 'HAPPY',
+        'neko_sleep_aria' => 'Wake up sleeping pixel cat',
     ],
     'projects' => [
         'eyebrow' => '01 // PROJECTS',

@@ -269,12 +269,22 @@ window.pixelPet = function pixelPet() {
     let behaviorTimer = null;
     let heartTimer = null;
     let onResize = null;
+    let onTreat = null;
+    let onSync = null;
 
     return {
         dir: 1,
         state: 'walk',
         frame: 0,
+        pets: 0,
         showHeart: false,
+        emitStatus() {
+            window.dispatchEvent(
+                new CustomEvent('neko:status', {
+                    detail: { state: this.state, pets: this.pets },
+                }),
+            );
+        },
         init() {
             const walker = this.$refs.walker;
             const clampMax = () => Math.max(16, window.innerWidth - 64);
@@ -287,6 +297,11 @@ window.pixelPet = function pixelPet() {
                 }
             };
             window.addEventListener('resize', onResize, { passive: true });
+
+            onTreat = () => this.pet();
+            onSync = () => this.emitStatus();
+            window.addEventListener('neko:treat', onTreat);
+            window.addEventListener('neko:sync', onSync);
 
             const step = (timestamp) => {
                 if (document.hidden) {
@@ -330,6 +345,7 @@ window.pixelPet = function pixelPet() {
                 }
             }, 220);
 
+            this.emitStatus();
             this.scheduleNextBehavior();
         },
         scheduleNextBehavior() {
@@ -337,6 +353,7 @@ window.pixelPet = function pixelPet() {
             behaviorTimer = setTimeout(() => {
                 if (this.state === 'walk') {
                     this.state = 'sit';
+                    this.emitStatus();
                     const sitDuration = 1800 + Math.floor(Math.random() * 1000);
                     behaviorTimer = setTimeout(() => {
                         if (Math.random() < 0.35) {
@@ -344,6 +361,7 @@ window.pixelPet = function pixelPet() {
                         }
                         if (this.state === 'sit') {
                             this.state = 'walk';
+                            this.emitStatus();
                         }
                         this.scheduleNextBehavior();
                     }, sitDuration);
@@ -354,12 +372,15 @@ window.pixelPet = function pixelPet() {
         },
         pet() {
             if (heartTimer) clearTimeout(heartTimer);
+            this.pets += 1;
             this.showHeart = true;
             this.state = 'hop';
+            this.emitStatus();
 
             heartTimer = setTimeout(() => {
                 this.showHeart = false;
                 this.state = 'walk';
+                this.emitStatus();
             }, 1100);
         },
         destroy() {
@@ -368,6 +389,42 @@ window.pixelPet = function pixelPet() {
             if (behaviorTimer) clearTimeout(behaviorTimer);
             if (heartTimer) clearTimeout(heartTimer);
             if (onResize) window.removeEventListener('resize', onResize);
+            if (onTreat) window.removeEventListener('neko:treat', onTreat);
+            if (onSync) window.removeEventListener('neko:sync', onSync);
+        },
+    };
+};
+
+window.nekoDock = function nekoDock() {
+    let onStatus = null;
+    let wakeTimer = null;
+
+    return {
+        status: 'walk',
+        pets: 0,
+        awake: false,
+        init() {
+            onStatus = (event) => {
+                this.status = event.detail?.state || 'walk';
+                this.pets = event.detail?.pets ?? 0;
+            };
+            window.addEventListener('neko:status', onStatus);
+            window.dispatchEvent(new CustomEvent('neko:sync'));
+        },
+        wake() {
+            if (wakeTimer) clearTimeout(wakeTimer);
+            this.awake = true;
+            wakeTimer = setTimeout(() => {
+                this.awake = false;
+            }, 1300);
+        },
+        giveTreat() {
+            this.wake();
+            window.dispatchEvent(new CustomEvent('neko:treat'));
+        },
+        destroy() {
+            if (onStatus) window.removeEventListener('neko:status', onStatus);
+            if (wakeTimer) clearTimeout(wakeTimer);
         },
     };
 };

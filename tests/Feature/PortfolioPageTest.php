@@ -92,4 +92,20 @@ class PortfolioPageTest extends TestCase
             ->assertSee('Education')
             ->assertSee('Organizations');
     }
+
+    public function test_hero_renders_neko_sys_status_bar_and_sleeping_cat(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('nekoDock()')
+            ->assertSee('NEKO.SYS')
+            ->assertSee('Beri Ikan')
+            ->assertSee('neko-sleeping-cat');
+
+        $this->post('/locale/en')->assertRedirect();
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Give Treat');
+    }
 }

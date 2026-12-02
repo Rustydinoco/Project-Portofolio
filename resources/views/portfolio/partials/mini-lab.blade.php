@@ -8,8 +8,8 @@
     </div>
 
     <div class="mt-8 grid gap-6 lg:grid-cols-12">
-        <div class="lg:col-span-5">
-            <div class="pixel-card p-5">
+        <div class="min-w-0 lg:col-span-5">
+            <div class="pixel-card p-4 sm:p-5">
                 <form @submit.prevent="shorten" class="space-y-4">
                     <div>
                         <label for="lab-url" class="block font-pixel text-[11px] text-[#141418]">
@@ -35,7 +35,7 @@
                     </div>
 
                     <template x-if="errorMessage">
-                        <div class="border-2 border-[#DC2626] bg-[#FEE2E2] p-3 font-mono text-xs text-[#7F1D1D]" x-text="errorMessage"></div>
+                        <div class="border-2 border-[#DC2626] bg-[#FEE2E2] p-3 font-mono text-xs text-[#7F1D1D] break-words" x-text="errorMessage"></div>
                     </template>
 
                     <button type="submit" :disabled="submitting" class="pixel-btn pixel-btn-primary w-full">
@@ -64,11 +64,11 @@
             </div>
         </div>
 
-        <div class="lg:col-span-7">
-            <div class="pixel-card p-5">
+        <div class="min-w-0 lg:col-span-7">
+            <div class="pixel-card p-4 sm:p-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#141418] pb-3">
-                    <div class="flex items-center gap-2">
-                        <span class="h-2.5 w-2.5 bg-[#16A34A] pixel-led-live"></span>
+                    <div class="flex min-w-0 items-center gap-2">
+                        <span class="h-2.5 w-2.5 shrink-0 bg-[#16A34A] pixel-led-live"></span>
                         <h3 class="font-pixel text-xs text-[#141418]">{{ __('portfolio.lab.monitor_title') }}</h3>
                     </div>
                     <button type="button" @click="fetchStats" class="pixel-btn pixel-btn-ghost text-[10px] py-1 px-2.5">
@@ -96,19 +96,19 @@
                         <table class="w-full text-left font-mono text-xs">
                             <thead class="border-b-2 border-[#141418] bg-[#EFECE1]">
                                 <tr>
-                                    <th class="px-3 py-2">CODE</th>
-                                    <th class="px-3 py-2">TARGET</th>
-                                    <th class="px-3 py-2 text-right">CLICKS</th>
+                                    <th class="px-2 sm:px-3 py-2">CODE</th>
+                                    <th class="px-2 sm:px-3 py-2">TARGET</th>
+                                    <th class="px-2 sm:px-3 py-2 text-right whitespace-nowrap">CLICKS</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-[#141418]/20 bg-[#FFFDF7]">
                                 <template x-for="link in stats.links" :key="link.code">
                                     <tr>
-                                        <td class="px-3 py-2 font-bold">
+                                        <td class="px-2 sm:px-3 py-2 font-bold whitespace-nowrap">
                                             <a :href="link.short_url" target="_blank" rel="noopener noreferrer" class="text-[#0D9488] underline" x-text="'/s/' + link.code"></a>
                                         </td>
-                                        <td class="px-3 py-2 max-w-[200px] truncate text-[#4A4A55]" x-text="link.target_url"></td>
-                                        <td class="px-3 py-2 text-right font-bold" x-text="link.click_count"></td>
+                                        <td class="px-2 sm:px-3 py-2 max-w-[110px] sm:max-w-[200px] truncate text-[#4A4A55]" x-text="link.target_url"></td>
+                                        <td class="px-2 sm:px-3 py-2 text-right font-bold whitespace-nowrap" x-text="link.click_count"></td>
                                     </tr>
                                 </template>
                             </tbody>
@@ -124,7 +124,7 @@
                     <ul class="mt-2 space-y-1.5 font-mono text-xs" x-show="stats.recent_clicks.length > 0">
                         <template x-for="(click, idx) in stats.recent_clicks.slice(0, 6)" :key="idx">
                             <li class="flex flex-wrap items-center justify-between gap-2 border border-[#141418]/30 bg-[#F5F2E8] px-3 py-1.5">
-                                <span>
+                                <span class="min-w-0 break-words">
                                     <strong class="text-[#0D9488]" x-text="'/s/' + click.code"></strong>
                                     <span class="text-[#4A4A55]" x-text="` · ${click.device_type} / ${click.browser}`"></span>
                                 </span>

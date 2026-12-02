@@ -100,28 +100,6 @@ return [
                     ],
                 ],
             ],
-            [
-                'role' => [
-                    'id' => 'Jabatan Organisasi / Kepanitiaan Lainnya (opsional)',
-                    'en' => 'Additional Organization or Committee Role (optional)',
-                ],
-                'organization' => [
-                    'id' => 'Nama Himpunan / Komunitas / Kepanitiaan',
-                    'en' => 'Student Association / Community / Committee Name',
-                ],
-                'period' => [
-                    'id' => 'Tahun sampai Tahun',
-                    'en' => 'Year to Year',
-                ],
-                'highlights' => [
-                    'id' => [
-                        'Tulis peran komunikasi, koordinasi tim, atau kontribusi teknis yang kamu pegang.',
-                    ],
-                    'en' => [
-                        'Write down your communication, team coordination, or technical contributions.',
-                    ],
-                ],
-            ],
         ],
     ],
 
@@ -185,7 +163,7 @@ return [
         [
             'key' => 'url_shortener',
             'type' => 'github',
-            'url' => '',
+            'url' => 'https://github.com/Rustydinoco/Url_Shortener_Lab',
             'repo_slug' => env('PORTFOLIO_GITHUB_REPO', ''),
             'year' => '2025',
             'badge' => [

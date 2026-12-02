@@ -28,6 +28,11 @@ class PortfolioPageTest extends TestCase
 
     public function test_cv_download_handles_missing_pdf_gracefully_and_radar_article_renders(): void
     {
+        $this->get('/cv/download')
+            ->assertOk()
+            ->assertDownload('CV-Internship-Portfolio.pdf');
+
+        config()->set('portfolio.profile.cv_path', public_path('cv/missing-cv.pdf'));
         $this->get('/cv/download')->assertNotFound();
 
         $this->get('/radar/rabbitmq-vs-overengineering')

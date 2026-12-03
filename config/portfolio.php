@@ -21,11 +21,14 @@ return [
             'linkedin' => env('PORTFOLIO_LINKEDIN_URL', 'https://linkedin.com/in/username-kamu'),
             'email' => env('PORTFOLIO_EMAIL', 'email.kamu@example.com'),
         ],
+        'site_url' => rtrim((string) env('PORTFOLIO_SITE_URL', 'https://bilalachmad.my.id'), '/'),
+        'repo_url' => env('PORTFOLIO_SELF_REPO', 'https://github.com/Rustydinoco/Project-Portofolio'),
         'cv_path' => public_path('cv/cv.pdf'),
         'photo_path' => env('PORTFOLIO_PHOTO_PATH', 'images/profile.jpg'),
         'pixel_photo_path' => env('PORTFOLIO_PIXEL_PHOTO_PATH', 'images/profile-pixel.jpg'),
         'education' => [
             'university' => 'UPN "Veteran" Jawa Timur',
+            'gpa' => '3.86/4.0',
             'faculty' => [
                 'id' => 'Fakultas Ilmu Komputer ',
                 'en' => 'Faculty of Computer Science ',
@@ -100,6 +103,28 @@ return [
                     ],
                 ],
             ],
+        ],
+        'certifications' => [
+            [
+                'title' => 'Memulai Pemrograman dengan Python',
+                'issuer' => 'Dicoding',
+                'code' => '1RXY2023QXVM',
+            ],
+            [
+                'title' => 'Belajar Dasar Visualisasi Data',
+                'issuer' => 'Dicoding',
+                'code' => 'KEXLY9170ZG2',
+            ],
+            [
+                'title' => 'Belajar Dasar AI',
+                'issuer' => 'Dicoding',
+                'code' => 'QLZ93K5MDZ5D',
+            ],
+        ],
+        'skills' => [
+            'Web & Backend' => ['Laravel', 'Filament', 'PHP', 'MySQL', 'PostgreSQL', 'JavaScript', 'FastAPI', 'Streamlit', 'REST API'],
+            'Cloud, Server & Messaging' => ['Microsoft Azure', 'Nginx', 'Linux', 'SSH', 'SSL/TLS', 'Docker', 'RabbitMQ', 'Async Workers'],
+            'Data & Applied ML' => ['Python', 'XGBoost', 'Retrieval-Augmented Forecasting', 'Scikit-Learn', 'PyTorch', 'NLP (SLMs)'],
         ],
     ],
 

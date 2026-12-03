@@ -81,4 +81,33 @@ class PortfolioController extends Controller
 
         return response()->download($cvPath, 'CV-Internship-Portfolio.pdf');
     }
+
+    public function printPortfolio(Request $request, TechRadarRepository $radarRepository): View
+    {
+        $requestedLocale = $request->query('lang');
+        $locale = is_string($requestedLocale) && in_array($requestedLocale, SetLocale::SUPPORTED, true)
+            ? $requestedLocale
+            : app()->getLocale();
+
+        app()->setLocale($locale);
+
+        $profile = config('portfolio.profile', []);
+        $projects = config('portfolio.projects', []);
+        $siteUrl = rtrim((string) ($profile['site_url'] ?? 'https://bilalachmad.my.id'), '/');
+        $photoUrl = $this->resolvePhotoUrl($profile, 'photo_path', ['images/profile.jpg', 'images/profile.jpeg', 'images/profile.png', 'images/profile.webp']);
+        $radarPosts = array_map(static function (array $post): array {
+            unset($post['body_html']);
+
+            return $post;
+        }, $radarRepository->all($locale));
+
+        return view('portfolio.print', [
+            'locale' => $locale,
+            'profile' => $profile,
+            'projects' => $projects,
+            'siteUrl' => $siteUrl,
+            'photoUrl' => $photoUrl,
+            'radarPosts' => $radarPosts,
+        ]);
+    }
 }

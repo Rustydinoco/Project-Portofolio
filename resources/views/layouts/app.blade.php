@@ -106,6 +106,7 @@
                 @if (! empty(config('portfolio.profile.links.email')))
                     <a href="mailto:{{ config('portfolio.profile.links.email') }}" class="underline decoration-2 underline-offset-4 hover:text-[#0D9488]">{{ config('portfolio.profile.links.email') }}</a>
                 @endif
+                <a href="{{ route('portfolio.print') }}" class="underline decoration-2 underline-offset-4 hover:text-[#0D9488]">{{ __('portfolio.footer.print_version') }}</a>
             </div>
         </div>
     </footer>

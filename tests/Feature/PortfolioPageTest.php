@@ -128,4 +128,30 @@ class PortfolioPageTest extends TestCase
             ->assertSee('https://ml.streamlit.app/')
             ->assertSee('https://github.com/Rustydinoco/stock-predictor');
     }
+
+    public function test_print_portfolio_renders_a4_summary_in_both_locales_with_public_links(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('/portfolio/print');
+
+        $response = $this->get('/portfolio/print')
+            ->assertOk()
+            ->assertSee('https://bilalachmad.my.id')
+            ->assertSee('PT.Semen Indonesia Logistik')
+            ->assertSee('3.86/4.0')
+            ->assertSee('https://bilalachmad.my.id/#mini-lab')
+            ->assertSee('https://bilalachmad.my.id/radar/rabbitmq-vs-overengineering');
+
+        $this->assertSame(3, substr_count($response->getContent(), 'class="a4-sheet"'));
+
+        $this->get('/portfolio/print?lang=fr')
+            ->assertOk()
+            ->assertSee('Simpan sebagai PDF (A4)');
+
+        $this->get('/portfolio/print?lang=en')
+            ->assertOk()
+            ->assertSee('Save as PDF (A4)')
+            ->assertSee('INTERACTIVE WEB EDITION');
+    }
 }

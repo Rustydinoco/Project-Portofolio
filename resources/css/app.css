@@ -232,3 +232,70 @@
 .hero-enter-3 {
     animation-delay: 0.23s;
 }
+
+@page {
+    size: A4 portrait;
+    margin: 0;
+}
+
+.print-stage {
+    min-height: 100vh;
+    background-color: #E5E1D6;
+    padding: 2rem 1rem 3rem;
+}
+
+.a4-sheet {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto 1.75rem;
+    padding: 12mm 14mm;
+    box-sizing: border-box;
+    background-color: #FFFDF7;
+    border: 2px solid var(--color-ink);
+    box-shadow: 6px 6px 0 var(--color-ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.print-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+@media print {
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    html,
+    body {
+        background: #FFFDF7 !important;
+        background-image: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .print-stage {
+        background: #FFFDF7 !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+    }
+
+    .a4-sheet {
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .a4-sheet:last-of-type {
+        break-after: auto;
+        page-break-after: auto;
+    }
+}

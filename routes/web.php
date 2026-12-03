@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PortfolioController::class, 'index'])->name('portfolio.index');
 Route::post('/locale/{locale}', [PortfolioController::class, 'switchLocale'])->name('locale.switch');
 Route::get('/cv/download', [PortfolioController::class, 'downloadCv'])->name('cv.download');
+Route::get('/portfolio/print', [PortfolioController::class, 'printPortfolio'])->name('portfolio.print');
 
 Route::get('/api/status', StatusController::class)->name('api.status');
 
